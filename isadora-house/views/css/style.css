@@ -1,0 +1,3169 @@
+/* =========================================================
+   Isadora House Elite
+   Cores e fontes do Figma: preto, rosa, Inter + Playfair Display
+   ========================================================= */
+
+:root {
+    --preto: #09090B;
+    --fundo-2: #111014;
+    --card: #17151B;
+    --vinho: #21171F;
+    --campo: #2C232B;
+    --linha: #2A262E;
+    --rosa: #F3A2CC;
+    --rosa-claro: #F7B8D9;
+    --creme: #F5F1EB;
+    --cinza: #B7B3BE;
+}
+
+/* Ajusta o tema escuro do Bootstrap para as cores do site */
+[data-bs-theme=dark] {
+    --bs-body-bg: var(--preto);
+    --bs-body-color: var(--creme);
+    --bs-body-font-family: "Inter", Arial, sans-serif;
+    --bs-border-color: var(--linha);
+    --bs-secondary-color: var(--cinza);
+    --bs-link-color-rgb: 243, 162, 204;
+    --bs-link-hover-color-rgb: 245, 241, 235;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Rodapé sempre no fim da tela, mesmo em páginas curtas */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+main {
+    flex: 1;
+}
+
+/* Granulado de filme bem leve por cima de tudo (estética de série) */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    z-index: 2000;
+    pointer-events: none;
+    opacity: .06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='r'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23r)'/%3E%3C/svg%3E");
+    animation: granulado .8s steps(4) infinite;
+}
+
+@keyframes granulado {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-3%, 2%); }
+    50% { transform: translate(2%, -3%); }
+    75% { transform: translate(-2%, -1%); }
+    100% { transform: translate(0, 0); }
+}
+
+/* Conteúdo mais largo em telas grandes, com respiro nas laterais */
+@media (min-width: 992px) {
+    .container {
+        max-width: 1440px;
+        padding-left: 48px;
+        padding-right: 48px;
+    }
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 300;
+}
+
+:focus-visible {
+    outline: 2px solid var(--rosa);
+    outline-offset: 3px;
+}
+
+/* ---------- Textos ---------- */
+
+.it {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--rosa);
+}
+
+.eyebrow {
+    color: var(--rosa);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+}
+
+.titulo {
+    font-size: clamp(34px, 4.5vw, 56px);
+    line-height: 1.12;
+    margin-bottom: 18px;
+}
+
+.frase {
+    font-size: 26px;
+    margin-bottom: 18px;
+}
+
+.texto {
+    color: var(--cinza);
+    font-size: 16px;
+    line-height: 1.7;
+    max-width: 60ch;
+}
+
+.vazio {
+    border: 1px dashed var(--linha);
+    color: var(--cinza);
+    padding: 48px 20px;
+    text-align: center;
+}
+
+.contagem {
+    color: var(--cinza);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.voltar {
+    color: var(--cinza);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.voltar:hover {
+    color: var(--rosa);
+}
+
+/* ---------- Seções ---------- */
+
+.secao {
+    padding: 100px 0;
+}
+
+.secao-escura {
+    background-color: var(--fundo-2);
+}
+
+.cabeca-secao {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+.cabeca-secao .texto {
+    margin-bottom: 0;
+}
+
+/* ---------- Botões ---------- */
+
+/* Todos os botões do site: arredondados, em maiúsculas e espaçados */
+.btn {
+    --bs-btn-border-radius: 999px;
+    --bs-btn-font-size: 12px;
+    --bs-btn-font-weight: 500;
+    --bs-btn-padding-x: 24px;
+    --bs-btn-padding-y: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.btn-sm {
+    --bs-btn-font-size: 11px;
+    --bs-btn-padding-x: 16px;
+    --bs-btn-padding-y: 7px;
+    letter-spacing: 1.5px;
+}
+
+.btn-rosa {
+    --bs-btn-bg: var(--rosa);
+    --bs-btn-color: var(--preto);
+    --bs-btn-border-color: var(--rosa);
+    --bs-btn-hover-bg: var(--rosa-claro);
+    --bs-btn-hover-color: var(--preto);
+    --bs-btn-hover-border-color: var(--rosa-claro);
+    --bs-btn-active-bg: var(--creme);
+    --bs-btn-active-color: var(--preto);
+    --bs-btn-active-border-color: var(--creme);
+    transition: background-color .2s, box-shadow .3s, transform .2s;
+}
+
+.btn-rosa:hover,
+.btn-contorno:hover {
+    transform: translateY(-2px);
+}
+
+.btn-rosa:hover {
+    box-shadow: 0 0 32px rgba(243, 162, 204, .35);
+}
+
+.btn-contorno {
+    --bs-btn-color: var(--creme);
+    --bs-btn-border-color: var(--rosa);
+    --bs-btn-hover-bg: var(--rosa);
+    --bs-btn-hover-color: var(--preto);
+    --bs-btn-hover-border-color: var(--rosa);
+    --bs-btn-active-bg: var(--rosa-claro);
+    --bs-btn-active-color: var(--preto);
+    transition: background-color .2s, color .2s, transform .2s;
+}
+
+.btn-lg {
+    --bs-btn-font-size: 13px;
+    --bs-btn-padding-x: 34px;
+    --bs-btn-padding-y: 16px;
+}
+
+/* ---------- Cabeçalho ---------- */
+
+.main-header {
+    background-color: rgba(9, 9, 11, .85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--linha);
+}
+
+/* Logo em PNG transparente (branco) */
+.logo {
+    height: 64px;
+    width: auto;
+}
+
+.main-header .nav-link {
+    position: relative;
+    color: var(--rosa);
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 8px 18px !important;
+}
+
+/* Linha rosa que cresce embaixo do link ao passar o mouse */
+.main-header .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    bottom: 0;
+    height: 1px;
+    background-color: var(--rosa);
+    transform: scaleX(0);
+    transition: transform .3s;
+}
+
+.main-header .nav-link:hover,
+.main-header .nav-link:focus {
+    color: var(--creme);
+}
+
+.main-header .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+.navbar-toggler {
+    border-color: var(--linha);
+}
+
+.usuario {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+}
+
+
+
+.usuario a {
+    color: var(--rosa);
+    text-decoration: none;
+}
+
+.usuario a:hover {
+    color: var(--creme);
+}
+
+/* ---------- Destaque (hero) ---------- */
+
+.hero {
+    position: relative;
+    min-height: min(calc(100vh - 88px), 820px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Caixa da foto: o JavaScript move ela devagar ao rolar (parallax) */
+.hero-midia {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 70%;
+    height: 100%;
+    overflow: hidden;
+    transform: translateY(var(--rolagem, 0px));
+}
+
+/* A foto em si faz um zoom bem lento, como câmera de cinema (efeito Ken Burns) */
+.hero-foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    animation: kenBurns 24s ease-in-out infinite alternate;
+}
+
+/* Faixa de luz rosa que passa devagar pela foto */
+.hero-brilho {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, rgba(243, 162, 204, 0) 40%, rgba(243, 162, 204, .16) 50%, rgba(243, 162, 204, 0) 60%);
+    background-size: 250% 100%;
+    mix-blend-mode: screen;
+    pointer-events: none;
+    animation: brilho 10s ease-in-out infinite;
+}
+
+@keyframes kenBurns {
+    from {
+        transform: scale(1) translate(0, 0);
+    }
+    to {
+        transform: scale(1.12) translate(-2%, -1%);
+    }
+}
+
+@keyframes brilho {
+    0% { background-position: 150% 0; }
+    60%, 100% { background-position: -50% 0; }
+}
+
+/* Escurece a foto da esquerda para a direita e embaixo, para o texto aparecer */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, var(--preto) 30%, rgba(9, 9, 11, .55) 55%, rgba(9, 9, 11, 0) 80%),
+        linear-gradient(0deg, var(--preto) 0%, rgba(9, 9, 11, 0) 25%);
+}
+
+.hero-texto {
+    position: relative;
+    z-index: 1;
+    padding-top: 60px;
+    padding-bottom: 120px;
+}
+
+.hero h1 {
+    font-size: clamp(52px, 7.5vw, 108px);
+    line-height: 1;
+    max-width: 680px;
+    margin-bottom: 28px;
+}
+
+.hero h1 .it {
+    display: block;
+}
+
+.hero-sub {
+    color: var(--cinza);
+    font-size: 17px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+
+.hero-rodape {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 36px;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    color: var(--cinza);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.hero-rodape a {
+    color: var(--cinza);
+    text-decoration: none;
+}
+
+.hero-rodape a:hover {
+    color: var(--rosa);
+}
+
+/* Entrada suave do texto do destaque */
+.hero-texto > * {
+    animation: subir .9s ease both;
+}
+
+.hero-texto > *:nth-child(2) { animation-delay: .15s; }
+.hero-texto > *:nth-child(3) { animation-delay: .3s; }
+.hero-texto > *:nth-child(4) { animation-delay: .45s; }
+
+@keyframes subir {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ---------- Faixa rosa que corre ---------- */
+
+.faixa {
+    background-color: var(--rosa);
+    color: var(--preto);
+    overflow: hidden;
+    padding: 24px 0;
+}
+
+.faixa-trilho {
+    display: flex;
+    gap: 40px;
+    width: max-content;
+    animation: correr 30s linear infinite;
+}
+
+.faixa span {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+@keyframes correr {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ---------- Topo das páginas internas (foto escurecida) ---------- */
+
+.topo-pagina {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 130px 0 70px;
+    border-bottom: 1px solid var(--linha);
+}
+
+/* Foto do fundo com zoom lento */
+.topo-pagina::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--foto) center 30% / cover;
+    animation: kenBurns 30s ease-in-out infinite alternate;
+}
+
+/* Escurece a foto para o texto aparecer */
+.topo-pagina::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(9, 9, 11, .6) 0%, rgba(9, 9, 11, .8) 60%, var(--preto) 100%);
+}
+
+.topo-pagina h1 {
+    font-size: clamp(44px, 6vw, 84px);
+    line-height: 1.05;
+    margin-bottom: 20px;
+    max-width: 900px;
+}
+
+.topo-pagina .texto {
+    margin-bottom: 0;
+}
+
+.subtitulo {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+/* ---------- Essência ---------- */
+
+/* Moldura rosa deslocada atrás da foto */
+.moldura {
+    position: relative;
+    max-width: 500px;
+    margin: 0 16px 16px 0;
+}
+
+.moldura::before {
+    content: "";
+    position: absolute;
+    inset: 16px -16px -16px 16px;
+    border: 1px solid var(--rosa);
+}
+
+.foto-essencia {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.fatos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    border-top: 1px solid var(--linha);
+    margin-top: 36px;
+    padding-top: 24px;
+}
+
+.fatos span {
+    display: block;
+    color: var(--cinza);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.fatos b {
+    font-weight: 400;
+}
+
+/* ---------- Card de show ---------- */
+
+.card-show {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    overflow: hidden;
+    color: var(--creme);
+    text-decoration: none;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.card-show:hover {
+    color: var(--creme);
+    border-color: rgba(243, 162, 204, .6);
+    box-shadow: 0 20px 50px -20px rgba(243, 162, 204, .35);
+    transform: translateY(-6px);
+}
+
+.card-show-img {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.card-show-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+/* Ao passar o mouse, a arte em neon "pisca" como um letreiro de verdade */
+.card-show:hover .card-show-img img {
+    transform: scale(1.06);
+    animation: neon 1.2s ease-out;
+}
+
+@keyframes neon {
+    0%, 100% { filter: brightness(1); }
+    10% { filter: brightness(1.35); }
+    14% { filter: brightness(.85); }
+    18% { filter: brightness(1.3); }
+    40% { filter: brightness(1.1); }
+}
+
+/* Selo com dia e mês no canto da foto */
+.selo-data {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    min-width: 58px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background-color: rgba(9, 9, 11, .75);
+    backdrop-filter: blur(8px);
+    color: var(--rosa);
+    font-size: 11px;
+    letter-spacing: 2px;
+    line-height: 1.1;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.selo-data b {
+    display: block;
+    color: var(--creme);
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 0;
+}
+
+.card-show-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 18px 20px 20px;
+}
+
+.card-show-info .quando {
+    color: var(--rosa);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.card-show-info h3 {
+    font-size: 21px;
+    font-weight: 400;
+    margin-bottom: 2px;
+}
+
+.card-show-info p {
+    color: var(--cinza);
+    font-size: 14px;
+    margin-bottom: 16px;
+}
+
+.card-show-rodape {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--linha);
+}
+
+.card-show-rodape .preco {
+    font-size: 14px;
+}
+
+.card-show-rodape .seta {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--linha);
+    border-radius: 50%;
+    color: var(--rosa);
+    transition: background-color .3s, color .3s;
+}
+
+.card-show:hover .seta {
+    background-color: var(--rosa);
+    border-color: var(--rosa);
+    color: var(--preto);
+}
+
+/* ---------- DJs (card com foto e música) ---------- */
+
+.card-dj {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    overflow: hidden;
+    transition: border-color .3s, transform .3s, box-shadow .3s;
+}
+
+.card-dj:hover {
+    border-color: rgba(243, 162, 204, .6);
+    box-shadow: 0 20px 50px -20px rgba(243, 162, 204, .35);
+    transform: translateY(-6px);
+}
+
+.card-dj-foto {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--vinho), var(--preto));
+}
+
+.card-dj-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    filter: saturate(.9) contrast(1.05);
+    transition: transform .8s;
+}
+
+.card-dj:hover .card-dj-foto img {
+    transform: scale(1.05);
+}
+
+/* Degradê rosa por cima da foto, no clima da série */
+.card-dj-foto::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(9, 9, 11, .85) 0%, rgba(9, 9, 11, 0) 50%), linear-gradient(135deg, rgba(243, 162, 204, .18), rgba(150, 70, 255, .12));
+}
+
+.card-dj-foto .avatar {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+}
+
+.card-dj-estilo {
+    position: absolute;
+    left: 20px;
+    bottom: 16px;
+    z-index: 1;
+    color: var(--rosa);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.card-dj-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px;
+}
+
+.card-dj-info h3 {
+    font-size: 26px;
+    margin-bottom: 6px;
+}
+
+.card-dj-info p {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.credito {
+    color: #6F6A75;
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rosa), #8B3D6B);
+    color: var(--preto);
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 44px;
+}
+
+/* Botão "Ouvir agora" */
+.faixa-musica {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: auto;
+    padding: 8px 18px 8px 8px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    background-color: var(--preto);
+    color: var(--creme);
+    text-align: left;
+    transition: border-color .3s, background-color .3s;
+}
+
+.faixa-musica:hover,
+.faixa-musica.tocando {
+    border-color: var(--rosa);
+    background-color: var(--vinho);
+}
+
+.faixa-musica .play {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--rosa);
+    color: var(--preto);
+    font-size: 13px;
+    transition: transform .3s;
+}
+
+.faixa-musica:hover .play {
+    transform: scale(1.08);
+}
+
+.faixa-texto {
+    flex: 1;
+    min-width: 0;
+}
+
+.faixa-texto small {
+    display: block;
+    color: var(--cinza);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.faixa-texto b {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Equalizador: parado, e animado enquanto a música toca */
+.barras {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 18px;
+}
+
+.barras i {
+    width: 3px;
+    height: 100%;
+    background-color: var(--rosa);
+    transform: scaleY(.3);
+    transform-origin: bottom;
+}
+
+.tocando .barras i {
+    animation: pulsar 1s ease-in-out infinite;
+}
+
+.tocando .barras i:nth-child(2) { animation-delay: .2s; }
+.tocando .barras i:nth-child(3) { animation-delay: .4s; }
+.tocando .barras i:nth-child(4) { animation-delay: .6s; }
+
+.tocando .play {
+    font-size: 0;
+}
+
+.tocando .play::before {
+    content: "❚❚";
+    font-size: 11px;
+    letter-spacing: -1px;
+}
+
+@keyframes pulsar {
+    0%, 100% { transform: scaleY(.3); }
+    50% { transform: scaleY(1); }
+}
+
+/* Player fixo no canto da tela */
+.player {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1050;
+    width: 340px;
+    background-color: rgba(23, 21, 27, .95);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(243, 162, 204, .4);
+    border-radius: 10px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 40px -10px rgba(243, 162, 204, .3);
+    overflow: hidden;
+    animation: subir .4s ease both;
+}
+
+.player-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+}
+
+.player-topo small {
+    display: block;
+    color: var(--rosa);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.player-topo b {
+    display: block;
+    font-weight: 400;
+}
+
+.player-topo span {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.player-fechar {
+    border: 0;
+    background: none;
+    color: var(--cinza);
+    font-size: 26px;
+    line-height: 1;
+}
+
+.player-fechar:hover {
+    color: var(--rosa);
+}
+
+.player-video {
+    aspect-ratio: 16 / 9;
+}
+
+.player-video iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---------- Faça o seu ---------- */
+
+.atmosfera {
+    position: relative;
+    overflow: hidden;
+    margin-top: 40px;
+}
+
+.atmosfera img {
+    width: 100%;
+    height: clamp(380px, 45vw, 580px);
+    object-fit: cover;
+    animation: kenBurns 26s ease-in-out infinite alternate;
+}
+
+.atmosfera::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(9, 9, 11, .85) 0%, rgba(9, 9, 11, .3) 55%, rgba(9, 9, 11, 0) 80%);
+}
+
+.atmosfera-texto {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 48px;
+}
+
+.atmosfera-texto .it {
+    color: var(--creme);
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 1.1;
+    margin-bottom: 24px;
+}
+
+.atmosfera-texto span {
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    max-width: 260px;
+    margin-bottom: 32px;
+}
+
+/* ---------- Galeria ---------- */
+
+/* Mosaico: 4 colunas e a 1ª foto de cada grupo de 5 ocupa 2x2 (fecha 2 linhas certinhas) */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 220px;
+    grid-auto-flow: dense;
+    gap: 12px;
+}
+
+.galeria-item {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.galeria-item:nth-child(5n+1) {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.galeria-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.galeria-item span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 60px 20px 18px;
+    background: linear-gradient(0deg, rgba(9, 9, 11, .9), rgba(9, 9, 11, 0));
+    color: var(--cinza);
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.galeria-item span b {
+    display: block;
+    color: var(--creme);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.galeria-item:hover img {
+    transform: scale(1.05);
+}
+
+.galeria-item:hover span,
+.galeria-item:focus span {
+    opacity: 1;
+}
+
+/* No celular não existe "passar o mouse": a legenda fica sempre visível */
+@media (hover: none) {
+    .galeria-item span {
+        opacity: 1;
+    }
+}
+
+/* ---------- Página de um show ---------- */
+
+.foto-detalhe {
+    border-radius: 6px;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+/* ---------- Área VIP ---------- */
+
+.planos {
+    margin-top: 36px;
+    border-top: 1px solid var(--linha);
+}
+
+.plano {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--linha);
+    padding: 20px 0;
+}
+
+.plano b {
+    display: block;
+    font-size: 18px;
+    font-weight: 400;
+}
+
+.plano span {
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.plano .preco {
+    color: var(--rosa);
+    white-space: nowrap;
+}
+
+.painel-form {
+    background-color: var(--vinho);
+    border-radius: 4px;
+    padding: 40px;
+}
+
+.sucesso {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.sucesso .texto {
+    margin: 12px auto 28px;
+}
+
+.sucesso .icone {
+    display: inline-grid;
+    place-items: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background-color: var(--rosa);
+    color: var(--preto);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* ---------- Formulários do site (login e reserva) ---------- */
+
+.secao-login {
+    background-color: var(--vinho);
+}
+
+.foto-login {
+    max-width: 340px;
+    aspect-ratio: 3 / 4;
+    margin-top: 40px;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.foto-login img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+}
+
+.form-isadora label,
+.form-isadora .rotulo {
+    display: block;
+    font-size: 14px;
+    margin: 20px 0 8px;
+}
+
+.form-isadora .form-control,
+.form-isadora .form-select {
+    background-color: var(--campo);
+    border: 1px solid transparent;
+    border-radius: 2px;
+    color: var(--creme);
+    padding: 13px 16px;
+}
+
+.form-isadora .form-control::placeholder {
+    color: #8A8490;
+}
+
+.form-isadora .form-control:focus,
+.form-isadora .form-select:focus {
+    border-color: var(--rosa);
+    box-shadow: 0 0 0 3px rgba(243, 162, 204, .2);
+}
+
+.opcoes {
+    display: flex;
+    gap: 8px;
+}
+
+.form-isadora .btn-opcao {
+    flex: 1;
+    margin: 0;
+    border: 1px solid var(--linha);
+    color: var(--cinza);
+    padding: 12px;
+}
+
+.form-isadora .btn-check:checked + .btn-opcao {
+    background-color: var(--rosa);
+    border-color: var(--rosa);
+    color: var(--preto);
+}
+
+.dica {
+    color: var(--cinza);
+    font-size: 13px;
+    margin-top: 14px;
+}
+
+/* ---------- Entrar, criar conta e minha conta ---------- */
+
+/* Caixa do formulário um pouco mais escura que o fundo vinho */
+.secao-login .painel-form {
+    background-color: rgba(9, 9, 11, .45);
+    border: 1px solid rgba(243, 162, 204, .15);
+}
+
+.troca-form {
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    color: var(--cinza);
+    font-size: 14px;
+    text-align: center;
+}
+
+.troca-form a {
+    color: var(--rosa);
+    font-weight: 500;
+}
+
+.usuario .usuario-nome {
+    color: var(--creme);
+}
+
+.aviso-ok {
+    display: inline-block;
+    margin: 0;
+    padding: 10px 20px;
+    border: 1px solid rgba(95, 211, 154, .5);
+    border-radius: 999px;
+    background-color: rgba(95, 211, 154, .12);
+    color: #8FE6BA;
+    font-size: 15px;
+}
+
+.card-conta {
+    padding: 32px;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card-conta .avatar {
+    margin: 0 auto 16px;
+}
+
+.card-conta h2 {
+    font-size: 26px;
+    margin-bottom: 4px;
+}
+
+.card-conta p {
+    color: var(--cinza);
+    font-size: 14px;
+    word-break: break-all;
+}
+
+.numeros-conta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 24px 0;
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+}
+
+.numeros-conta div {
+    padding: 18px 0;
+}
+
+.numeros-conta div + div {
+    border-left: 1px solid var(--linha);
+}
+
+.numeros-conta b {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--rosa);
+}
+
+.numeros-conta span {
+    color: var(--cinza);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.minhas-reservas {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.minha-reserva {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    transition: border-color .3s;
+}
+
+.minha-reserva:hover {
+    border-color: rgba(243, 162, 204, .6);
+}
+
+.minha-reserva.passou {
+    opacity: .55;
+}
+
+.minha-reserva img {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.minha-reserva-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.minha-reserva .status {
+    color: var(--rosa);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.minha-reserva h3 {
+    font-size: 21px;
+    margin: 2px 0;
+}
+
+.minha-reserva h3 a {
+    color: var(--creme);
+    text-decoration: none;
+}
+
+.minha-reserva h3 a:hover {
+    color: var(--rosa);
+}
+
+.minha-reserva p {
+    margin: 0;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.minha-reserva .extras-reserva {
+    color: var(--rosa);
+    font-size: 13px;
+}
+
+.valor-reserva {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.valor-reserva small {
+    display: block;
+    color: var(--cinza);
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.valor-reserva b {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* ---------- Painel (mesmo layout do projeto de exemplo) ---------- */
+
+.page-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding-top: 40px;
+    padding-bottom: 60px;
+}
+
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.sidebar-header {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--linha);
+}
+
+.sidebar-header h3 {
+    color: var(--rosa);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.sidebar-nav li + li {
+    border-top: 1px solid var(--linha);
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 14px 20px;
+    color: var(--creme);
+    text-decoration: none;
+    transition: background-color .2s, color .2s;
+}
+
+.sidebar-nav a:hover {
+    background-color: var(--vinho);
+    color: var(--rosa);
+}
+
+.content-panel {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.header-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.header-action h3 {
+    font-size: 24px;
+    margin: 0;
+}
+
+.content-panel .table {
+    --bs-table-bg: transparent;
+}
+
+.miniatura {
+    width: 50px;
+    height: 62px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.miniatura-grande {
+    width: 90px;
+    height: 112px;
+}
+
+/* ---------- Rodapé ---------- */
+
+.main-footer {
+    border-top: 1px solid var(--linha);
+    padding: 30px 0 24px;
+}
+
+.rodape-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--linha);
+}
+
+.rodape-topo .logo {
+    height: 80px;
+}
+
+.rodape-topo p {
+    margin: 0;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.rodape-topo nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px;
+}
+
+.rodape-topo nav a {
+    color: var(--cinza);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+.rodape-topo nav a:hover {
+    color: var(--rosa);
+}
+
+.rodape-base {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 18px;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.rodape-base .rosa {
+    color: var(--rosa);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ---------- Animações ao rolar a página ---------- */
+
+/* Só esconde quando o JavaScript está ligado (classe "js" no <html>) */
+.js .revelar {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--atraso, 0s);
+}
+
+.js .revelar.visivel {
+    opacity: 1;
+    transform: none;
+}
+
+/* Fotos que "abrem" de baixo para cima, como uma cortina.
+   O corte fica na <img> de dentro, para o JavaScript conseguir enxergar a caixa de fora. */
+.js .revelar-img img,
+.js .revelar-img video {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.4s cubic-bezier(.7, 0, .2, 1);
+}
+
+.js .revelar-img.visivel img,
+.js .revelar-img.visivel video {
+    clip-path: inset(0 0 0 0);
+}
+
+/* Cabeçalho depois que a página desce */
+.main-header {
+    transition: background-color .4s;
+}
+
+.main-header .logo {
+    transition: height .4s;
+}
+
+.main-header.rolou {
+    background-color: rgba(9, 9, 11, .96);
+}
+
+.main-header.rolou .logo {
+    height: 50px;
+}
+
+/* ---------- Agenda em lista (uma noite por linha, sem buracos) ---------- */
+
+.proxima {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 10px 20px;
+    border: 1px solid rgba(243, 162, 204, .4);
+    border-radius: 999px;
+    background-color: rgba(9, 9, 11, .6);
+    backdrop-filter: blur(8px);
+    font-size: 14px;
+}
+
+.proxima b {
+    font-weight: 500;
+    color: var(--rosa);
+}
+
+/* Bolinha pulsando, como "ao vivo" */
+.ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--rosa);
+    box-shadow: 0 0 0 0 rgba(243, 162, 204, .7);
+    animation: aoVivo 1.8s infinite;
+}
+
+@keyframes aoVivo {
+    70% { box-shadow: 0 0 0 10px rgba(243, 162, 204, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(243, 162, 204, 0); }
+}
+
+.eventos {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.evento {
+    display: grid;
+    grid-template-columns: 220px 120px 1fr 220px;
+    align-items: center;
+    gap: 32px;
+    padding: 20px;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    transition: border-color .3s, box-shadow .3s;
+}
+
+.evento:hover {
+    border-color: rgba(243, 162, 204, .6);
+    box-shadow: 0 20px 50px -25px rgba(243, 162, 204, .4);
+}
+
+.evento-img {
+    display: block;
+    aspect-ratio: 1;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.evento-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s;
+}
+
+.evento:hover .evento-img img {
+    transform: scale(1.06);
+}
+
+.evento-data {
+    text-align: center;
+    padding-right: 32px;
+    border-right: 1px solid var(--linha);
+}
+
+.evento-data b {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1;
+    color: var(--rosa);
+}
+
+.evento-data span {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.evento-data small {
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.evento-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    color: var(--rosa);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.evento-info h2 {
+    font-size: clamp(26px, 2.6vw, 36px);
+    margin-bottom: 4px;
+}
+
+.evento-info h2 a {
+    color: var(--creme);
+    text-decoration: none;
+}
+
+.evento-info h2 a:hover {
+    color: var(--rosa);
+}
+
+.evento-dj {
+    color: var(--cinza);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.evento-dj .it {
+    font-size: 19px;
+}
+
+.evento-descricao {
+    color: var(--cinza);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 60ch;
+    margin-bottom: 14px;
+}
+
+.evento-detalhes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    color: var(--cinza);
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.evento-detalhes li::before {
+    content: "✦ ";
+    color: var(--rosa);
+}
+
+.evento-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 32px;
+    border-left: 1px solid var(--linha);
+}
+
+.evento-preco small {
+    display: block;
+    color: var(--cinza);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.evento-preco b {
+    display: block;
+    font-size: 30px;
+    font-weight: 300;
+    margin-bottom: 8px;
+}
+
+.btn-ouvir .play {
+    font-size: 9px;
+    margin-right: 6px;
+}
+
+.btn-ouvir.tocando {
+    background-color: var(--rosa);
+    color: var(--preto);
+}
+
+.btn-ouvir.tocando .play::before {
+    content: "❚❚";
+    font-size: 9px;
+}
+
+/* ---------- Área VIP: pacotes, comparativo, extras, reserva e dúvidas ---------- */
+
+.selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    color: var(--creme);
+    font-size: 14px;
+}
+
+.pacote {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 36px 32px 32px;
+    background-color: var(--card);
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+}
+
+.pacote:hover {
+    transform: translateY(-6px);
+    border-color: rgba(243, 162, 204, .5);
+}
+
+/* O pacote VIP fica em destaque, com borda e brilho rosa */
+.pacote-destaque {
+    background: linear-gradient(180deg, rgba(243, 162, 204, .1), var(--card) 45%);
+    border-color: var(--rosa);
+    box-shadow: 0 30px 70px -30px rgba(243, 162, 204, .5);
+}
+
+.pacote-selo {
+    position: absolute;
+    top: -13px;
+    left: 32px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background-color: var(--rosa);
+    color: var(--preto);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.pacote h3 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 40px;
+    color: var(--rosa);
+    margin-bottom: 8px;
+}
+
+.pacote-resumo {
+    color: var(--cinza);
+    font-size: 15px;
+    min-height: 48px;
+}
+
+.pacote-preco {
+    margin: 8px 0 24px;
+    padding: 20px 0;
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+}
+
+.pacote-preco small {
+    display: block;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.pacote-preco b {
+    display: block;
+    font-size: 44px;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.pacote-preco span {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.pacote-lista {
+    flex: 1;
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+}
+
+.pacote-lista li {
+    position: relative;
+    padding: 7px 0 7px 28px;
+    font-size: 15px;
+}
+
+.pacote-lista li::before {
+    position: absolute;
+    left: 0;
+    top: 7px;
+}
+
+.pacote-lista .sim::before {
+    content: "✓";
+    color: var(--rosa);
+}
+
+.pacote-lista .nao {
+    color: #6F6A75;
+    text-decoration: line-through;
+}
+
+.pacote-lista .nao::before {
+    content: "✕";
+}
+
+/* Tabela comparativa */
+.tabela-comparativo {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+}
+
+.tabela-comparativo th,
+.tabela-comparativo td {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--linha);
+    text-align: center;
+}
+
+.tabela-comparativo th:first-child,
+.tabela-comparativo td:first-child {
+    text-align: left;
+    color: var(--cinza);
+}
+
+.tabela-comparativo th {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--creme);
+}
+
+.tabela-comparativo th:first-child {
+    font-family: inherit;
+    font-style: normal;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.coluna-destaque {
+    background-color: rgba(243, 162, 204, .07);
+}
+
+.tabela-comparativo th.coluna-destaque {
+    color: var(--rosa);
+}
+
+.check {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: rgba(243, 162, 204, .15);
+    color: var(--rosa);
+    font-size: 13px;
+}
+
+.traco {
+    color: #4A4550;
+}
+
+/* Extras */
+.extra {
+    height: 100%;
+    padding: 28px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background-color: var(--card);
+}
+
+.extra-preco {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 4px 12px;
+    border: 1px solid rgba(243, 162, 204, .4);
+    border-radius: 999px;
+    color: var(--rosa);
+    font-size: 13px;
+}
+
+.extra h3 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.extra p {
+    margin: 0;
+    color: var(--cinza);
+    font-size: 15px;
+}
+
+/* Convite para entrar (quem não está logado) */
+.convite-login {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 32px;
+    padding: 40px;
+    border: 1px solid rgba(243, 162, 204, .4);
+    border-radius: 10px;
+    background: radial-gradient(ellipse at top left, rgba(243, 162, 204, .18), rgba(9, 9, 11, 0) 60%), var(--vinho);
+}
+
+.convite-login h3 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.convite-login p {
+    margin: 0;
+    max-width: 55ch;
+    color: var(--cinza);
+}
+
+/* Formulário de reserva */
+#form-reserva {
+    margin-top: 32px;
+}
+
+.reservando {
+    padding: 12px 18px;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.reservando b {
+    color: var(--creme);
+    font-weight: 500;
+}
+
+.opcoes-pacote {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.form-isadora .opcao-pacote {
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+}
+
+.opcao-pacote b {
+    display: block;
+    font-weight: 500;
+}
+
+.opcao-pacote small {
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.opcao-pacote:hover {
+    border-color: rgba(243, 162, 204, .5);
+}
+
+.btn-check:checked + .opcao-pacote {
+    border-color: var(--rosa);
+    background-color: rgba(243, 162, 204, .12);
+}
+
+.btn-check:checked + .opcao-pacote b {
+    color: var(--rosa);
+}
+
+.btn-check:focus-visible + .opcao-pacote {
+    outline: 2px solid var(--rosa);
+    outline-offset: 2px;
+}
+
+.opcoes-extras {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-isadora .opcao-extra {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    color: var(--cinza);
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+}
+
+.opcao-extra input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: var(--rosa);
+}
+
+.opcao-extra span {
+    flex: 1;
+    font-size: 14px;
+}
+
+.opcao-extra b {
+    display: block;
+    color: var(--creme);
+    font-weight: 500;
+}
+
+.opcao-extra em {
+    color: var(--rosa);
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.form-isadora .opcao-extra:has(input:checked) {
+    border-color: var(--rosa);
+    background-color: rgba(243, 162, 204, .08);
+}
+
+/* Resumo que acompanha a rolagem */
+.resumo {
+    position: sticky;
+    top: 110px;
+    padding: 32px;
+    border: 1px solid rgba(243, 162, 204, .35);
+    border-radius: 10px;
+    background-color: var(--vinho);
+}
+
+.resumo dl {
+    margin: 0;
+}
+
+.resumo dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.resumo dt {
+    color: var(--cinza);
+    font-weight: 400;
+    font-size: 14px;
+}
+
+.resumo dd {
+    margin: 0;
+    text-align: right;
+    font-size: 14px;
+}
+
+.resumo-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 20px 0 8px;
+}
+
+.resumo-total span {
+    color: var(--cinza);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.resumo-total b {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 44px;
+    color: var(--rosa);
+}
+
+.resumo .dica {
+    margin-bottom: 20px;
+}
+
+/* Perguntas frequentes (acordeão do Bootstrap no tema da casa) */
+.perguntas {
+    --bs-accordion-bg: transparent;
+    --bs-accordion-border-color: var(--linha);
+    --bs-accordion-btn-color: var(--creme);
+    --bs-accordion-active-color: var(--rosa);
+    --bs-accordion-active-bg: transparent;
+    --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-border-radius: 0;
+    --bs-accordion-inner-border-radius: 0;
+}
+
+.perguntas .accordion-item {
+    border-left: 0;
+    border-right: 0;
+}
+
+.perguntas .accordion-button {
+    padding: 22px 0;
+    font-size: 18px;
+}
+
+.perguntas .accordion-body {
+    padding: 0 0 22px;
+    color: var(--cinza);
+}
+
+/* Área VIP no celular */
+@media (max-width: 767px) {
+    .opcoes-pacote {
+        grid-template-columns: 1fr;
+    }
+
+    .convite-login,
+    .resumo,
+    .pacote {
+        padding: 24px;
+    }
+}
+
+/* ---------- Botão da conta no cabeçalho ---------- */
+
+.conta-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 16px 4px 4px;
+    border: 1px solid var(--rosa);
+    border-radius: 999px;
+    color: var(--creme);
+    text-decoration: none;
+    line-height: 1.15;
+    transition: background-color .2s;
+}
+
+.conta-btn:hover {
+    background-color: rgba(243, 162, 204, .15);
+    color: var(--creme);
+}
+
+.conta-avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rosa), #8B3D6B);
+    color: var(--preto);
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+}
+
+.conta-texto {
+    font-size: 14px;
+}
+
+.conta-texto small {
+    display: block;
+    color: var(--rosa);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.usuario .usuario-link {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+.usuario .usuario-link:hover {
+    color: var(--rosa);
+}
+
+/* ---------- Telas de entrar e criar conta (foto de fundo em tela cheia) ---------- */
+
+.auth {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 88px);
+    padding: 80px 0;
+}
+
+.auth::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: var(--foto) center / cover;
+    animation: kenBurns 30s ease-in-out infinite alternate;
+}
+
+.auth::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(90deg, rgba(9, 9, 11, .92) 0%, rgba(9, 9, 11, .65) 50%, rgba(9, 9, 11, .55) 100%),
+        linear-gradient(0deg, var(--preto) 0%, rgba(9, 9, 11, 0) 30%);
+}
+
+.auth .titulo {
+    font-size: clamp(38px, 4.5vw, 60px);
+}
+
+.auth-lista {
+    list-style: none;
+    margin: 28px 0 0;
+    padding: 0;
+}
+
+.auth-lista li {
+    padding: 8px 0;
+    font-size: 15px;
+}
+
+/* Caixa de vidro do formulário */
+.auth .painel-form {
+    background-color: rgba(23, 21, 27, .6);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(243, 162, 204, .25);
+    border-radius: 14px;
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8);
+}
+
+.auth .subtitulo {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-size: 36px;
+    color: var(--rosa);
+}
+
+.auth .form-isadora .form-control {
+    background-color: rgba(9, 9, 11, .55);
+    border-color: rgba(255, 255, 255, .08);
+}
+
+/* ---------- Minha conta ---------- */
+
+.topo-conta {
+    padding-bottom: 0;
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.perfil h1 {
+    margin-bottom: 10px;
+}
+
+.avatar-grande {
+    flex-shrink: 0;
+    width: 120px;
+    height: 120px;
+    font-size: 60px;
+    box-shadow: 0 0 0 6px rgba(243, 162, 204, .15);
+}
+
+.nivel-selo {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nivel-rosa {
+    background-color: rgba(243, 162, 204, .18);
+    color: var(--rosa);
+}
+
+.nivel-neon {
+    background-color: rgba(60, 200, 255, .15);
+    color: #7FDBFF;
+}
+
+.nivel-elite {
+    background: linear-gradient(90deg, #F3C77B, #F3A2CC);
+    color: var(--preto);
+}
+
+.numeros-conta-topo {
+    margin-top: 48px;
+    border-bottom: 0;
+}
+
+.numeros-conta-topo b {
+    font-size: clamp(32px, 4vw, 48px);
+}
+
+/* Menu lateral que acompanha a rolagem */
+.menu-conta {
+    position: sticky;
+    top: 110px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--card);
+}
+
+.menu-conta a {
+    padding: 14px 20px;
+    color: var(--creme);
+    text-decoration: none;
+    font-size: 15px;
+    border-left: 3px solid transparent;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.menu-conta a + a {
+    border-top: 1px solid var(--linha);
+}
+
+.menu-conta a:hover {
+    background-color: var(--vinho);
+    border-left-color: var(--rosa);
+    color: var(--rosa);
+}
+
+.menu-conta .sair {
+    color: var(--cinza);
+}
+
+.bloco-conta {
+    scroll-margin-top: 110px;
+    margin-bottom: 64px;
+}
+
+.bloco-conta .subtitulo {
+    margin-bottom: 20px;
+}
+
+.rotulo-lista {
+    margin-bottom: 12px;
+    color: var(--cinza);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Ingresso da próxima noite */
+.ingresso {
+    display: grid;
+    grid-template-columns: 200px 1fr 190px;
+    overflow: hidden;
+    border: 1px solid rgba(243, 162, 204, .45);
+    border-radius: 14px;
+    background: linear-gradient(120deg, var(--vinho), var(--card));
+    box-shadow: 0 30px 60px -30px rgba(243, 162, 204, .45);
+}
+
+.ingresso-img {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    object-fit: cover;
+}
+
+.ingresso-info {
+    padding: 24px 28px;
+}
+
+.contagem-dias {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background-color: var(--rosa);
+    color: var(--preto);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ingresso-info h3 {
+    font-size: 32px;
+    margin: 12px 0 4px;
+}
+
+.ingresso-info > p {
+    color: var(--cinza);
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.ingresso-info dl {
+    display: flex;
+    gap: 28px;
+    margin: 0;
+}
+
+.ingresso-info dt {
+    color: var(--cinza);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ingresso-info dd {
+    margin: 0;
+    font-size: 17px;
+}
+
+/* Canhoto picotado com o código da reserva */
+.ingresso-canhoto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px;
+    border-left: 2px dashed rgba(243, 162, 204, .4);
+    text-align: center;
+}
+
+.ingresso-canhoto small {
+    color: var(--cinza);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.ingresso-canhoto b {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--rosa);
+}
+
+.codigo-barras {
+    width: 120px;
+    height: 46px;
+    background: repeating-linear-gradient(90deg, var(--creme) 0 2px, transparent 2px 4px, var(--creme) 4px 5px, transparent 5px 9px, var(--creme) 9px 12px, transparent 12px 14px);
+    opacity: .85;
+}
+
+/* Nível de membro */
+.nivel-caixa {
+    padding: 28px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background-color: var(--card);
+}
+
+.nivel-barra-topo {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--cinza);
+    font-size: 14px;
+}
+
+.nivel-barra-topo b {
+    color: var(--creme);
+    font-weight: 500;
+}
+
+.nivel-barra {
+    height: 8px;
+    border-radius: 999px;
+    background-color: var(--linha);
+    overflow: hidden;
+}
+
+.nivel-barra span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--rosa), #96F);
+}
+
+.nivel-card {
+    height: 100%;
+    padding: 18px;
+    border: 1px solid var(--linha);
+    border-radius: 8px;
+    opacity: .5;
+}
+
+.nivel-card.liberado {
+    opacity: 1;
+}
+
+.nivel-card.atual {
+    border-color: var(--rosa);
+    background-color: rgba(243, 162, 204, .06);
+}
+
+.nivel-card small {
+    display: block;
+    margin: 10px 0 6px;
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.nivel-card p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Formulários de perfil e senha */
+.caixa-form {
+    height: 100%;
+    padding: 28px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background-color: var(--card);
+}
+
+.caixa-form h3 {
+    font-size: 22px;
+    margin: 0;
+}
+
+.caixa-form .form-control:disabled {
+    opacity: .6;
+}
+
+@media (max-width: 991px) {
+    .menu-conta {
+        position: static;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-conta a + a {
+        border-top: 0;
+    }
+
+    .ingresso {
+        grid-template-columns: 1fr;
+    }
+
+    .ingresso-img {
+        min-height: 0;
+        aspect-ratio: 16 / 9;
+    }
+
+    .ingresso-canhoto {
+        flex-direction: row;
+        flex-wrap: wrap;
+        border-left: 0;
+        border-top: 2px dashed rgba(243, 162, 204, .4);
+    }
+}
+
+@media (max-width: 767px) {
+    .perfil {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .avatar-grande {
+        width: 84px;
+        height: 84px;
+        font-size: 40px;
+    }
+
+    .minha-reserva {
+        flex-wrap: wrap;
+    }
+}
+
+/* ---------- Mensagens de feedback (sucesso, erro, sessão expirada) ---------- */
+
+.aviso {
+    position: fixed;
+    top: 100px;
+    left: 50%;
+    z-index: 1060;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100% - 32px);
+    padding: 14px 22px 14px 14px;
+    border-radius: 999px;
+    background-color: rgba(23, 21, 27, .95);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 20px 50px -15px rgba(0, 0, 0, .8);
+    font-size: 15px;
+    transform: translateX(-50%);
+    animation: avisoEntra .5s ease both, avisoSai .6s ease 5s forwards;
+}
+
+.aviso-icone {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: 600;
+}
+
+.aviso-sucesso {
+    border: 1px solid rgba(95, 211, 154, .6);
+}
+
+.aviso-sucesso .aviso-icone {
+    background-color: #5FD39A;
+    color: var(--preto);
+}
+
+.aviso-erro {
+    border: 1px solid rgba(255, 122, 138, .7);
+}
+
+.aviso-erro .aviso-icone {
+    background-color: #FF7A8A;
+    color: var(--preto);
+}
+
+@keyframes avisoEntra {
+    from { opacity: 0; transform: translate(-50%, -20px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* Some sozinho depois de 5 segundos */
+@keyframes avisoSai {
+    to { opacity: 0; visibility: hidden; transform: translate(-50%, -20px); }
+}
+
+/* ---------- Filtro por categoria (agenda) ---------- */
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 32px;
+}
+
+.filtro {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border: 1px solid var(--linha);
+    border-radius: 999px;
+    color: var(--creme);
+    font-size: 14px;
+    text-decoration: none;
+    transition: border-color .2s, background-color .2s, color .2s;
+}
+
+.filtro span {
+    display: inline-grid;
+    place-items: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background-color: var(--linha);
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+.filtro:hover {
+    border-color: var(--rosa);
+    color: var(--rosa);
+}
+
+.filtro.ativo {
+    border-color: var(--rosa);
+    background-color: var(--rosa);
+    color: var(--preto);
+}
+
+.filtro.ativo span {
+    background-color: rgba(9, 9, 11, .2);
+    color: var(--preto);
+}
+
+a.evento-tag {
+    text-decoration: none;
+}
+
+a.evento-tag:hover {
+    border-color: var(--rosa);
+}
+
+.link-categoria {
+    color: var(--rosa);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(243, 162, 204, .4);
+}
+
+/* ---------- Link discreto da área administrativa (rodapé) ---------- */
+
+.link-restrito {
+    margin-right: 20px;
+    color: #5E5964;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-decoration: none;
+}
+
+.link-restrito:hover {
+    color: var(--cinza);
+}
+
+/* ---------- Página inicial do painel ---------- */
+
+.painel-numeros {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.painel-numeros a {
+    display: block;
+    padding: 20px;
+    border: 1px solid var(--linha);
+    border-radius: 10px;
+    background-color: var(--preto);
+    color: var(--creme);
+    text-decoration: none;
+    transition: border-color .2s, transform .2s;
+}
+
+.painel-numeros a:hover {
+    border-color: var(--rosa);
+    transform: translateY(-3px);
+}
+
+.painel-numeros b {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1;
+    color: var(--rosa);
+}
+
+.painel-numeros span {
+    display: block;
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.painel-numeros small {
+    color: var(--cinza);
+    font-size: 12px;
+}
+
+@media (max-width: 1199px) {
+    .painel-numeros {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .painel-numeros {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Números da casa ---------- */
+
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 90px;
+    border-top: 1px solid var(--linha);
+    border-bottom: 1px solid var(--linha);
+}
+
+.numeros div {
+    padding: 36px 24px;
+}
+
+.numeros div + div {
+    border-left: 1px solid var(--linha);
+}
+
+.numeros b {
+    display: block;
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    color: var(--rosa);
+    margin-bottom: 10px;
+}
+
+.numeros span {
+    color: var(--cinza);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ---------- Antes de vir (informações) ---------- */
+
+.infos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+}
+
+.infos div {
+    border-top: 1px solid var(--rosa);
+    padding-top: 24px;
+}
+
+.info-numero {
+    color: var(--rosa);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.infos h3 {
+    font-size: 24px;
+    margin: 14px 0 10px;
+}
+
+.infos p {
+    color: var(--cinza);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ---------- Chamada final ---------- */
+
+.chamada {
+    position: relative;
+    padding: 130px 0;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, rgba(243, 162, 204, .22) 0%, rgba(150, 70, 255, .08) 40%, rgba(9, 9, 11, 0) 70%), var(--vinho);
+    border-top: 1px solid var(--linha);
+}
+
+.chamada h2 {
+    font-size: clamp(38px, 5vw, 72px);
+    line-height: 1.1;
+    max-width: 900px;
+    margin: 0 auto 40px;
+}
+
+/* ---------- Celular e tablet ---------- */
+
+@media (max-width: 1199px) {
+    .evento {
+        grid-template-columns: 180px 1fr;
+        gap: 24px;
+    }
+
+    .evento-data {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        grid-column: 2;
+        grid-row: 1;
+        align-self: start;
+        padding: 0;
+        border: 0;
+        text-align: left;
+    }
+
+    .evento-data b {
+        font-size: 44px;
+    }
+
+    .evento-img {
+        grid-row: span 2;
+    }
+
+    .evento-info {
+        grid-column: 2;
+    }
+
+    .evento-acoes {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 20px 0 0;
+        border-left: 0;
+        border-top: 1px solid var(--linha);
+    }
+
+    .evento-preco {
+        margin-right: auto;
+    }
+
+    .evento-preco b {
+        margin: 0;
+    }
+}
+
+@media (max-width: 991px) {
+    .main-header .nav-link {
+        padding: 12px 0 !important;
+    }
+
+    .usuario {
+        padding: 12px 0 16px;
+    }
+
+    .main-header .btn-contorno {
+        margin: 8px 0 16px;
+    }
+
+    .hero-midia {
+        width: 100%;
+        opacity: .55;
+    }
+
+    .hero::after {
+        background: linear-gradient(0deg, var(--preto) 10%, rgba(9, 9, 11, .3) 60%, rgba(9, 9, 11, .6) 100%);
+    }
+
+    .hero-texto {
+        align-self: flex-end;
+    }
+}
+
+@media (max-width: 767px) {
+    .secao {
+        padding: 64px 0;
+    }
+
+    .numeros,
+    .infos {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .numeros div:nth-child(3) {
+        border-left: 0;
+    }
+
+    .numeros div:nth-child(n+3) {
+        border-top: 1px solid var(--linha);
+    }
+
+    .evento {
+        grid-template-columns: 1fr;
+    }
+
+    .evento-img {
+        grid-row: auto;
+        aspect-ratio: 16 / 9;
+    }
+
+    .evento-data,
+    .evento-info {
+        grid-column: 1;
+    }
+
+    .player {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        width: auto;
+    }
+
+    .topo-pagina {
+        padding: 90px 0 48px;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 160px;
+    }
+
+    .hero-rodape a {
+        display: none;
+    }
+
+    .atmosfera-texto {
+        padding: 28px;
+    }
+
+    .painel-form {
+        padding: 24px;
+    }
+
+    .page-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .rodape-topo nav {
+        gap: 18px;
+    }
+}
+
+/* Quem prefere menos movimento não vê animações */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- Painel: bloco do DJ no formulário de show ---------- */
+
+.titulo-bloco {
+    margin: 16px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--linha);
+    color: var(--rosa);
+    font-size: 18px;
+}
+
+.titulo-bloco small {
+    color: var(--cinza);
+    font-size: 13px;
+}
+
+/* Card do DJ: link para a noite em que ele toca */
+.dj-noite {
+    margin-top: 14px;
+    color: var(--cinza);
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.dj-noite b {
+    color: var(--rosa);
+    font-weight: 500;
+}
+
+.dj-noite:hover {
+    color: var(--creme);
+}
