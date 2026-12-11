@@ -1,7 +1,7 @@
 <?php $titulo = 'Line-up · Isadora House Elite'; ?>
 <?php include __DIR__ . '/../layout/header.php'; ?>
 
-<section class="topo-pagina" style="--foto: url('/isadora-house/views/img/hero.jpg')">
+<section class="topo-pagina" style="--foto: url('<?= BASE_URL ?>/views/img/hero.jpg')">
     <div class="container">
         <p class="eyebrow">Line-up da temporada</p>
         <h1>Quem faz a pista <span class="it">acontecer.</span></h1>

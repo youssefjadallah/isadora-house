@@ -7,7 +7,7 @@
     <div class="content-panel">
         <div class="header-action">
             <h3>Usuários cadastrados <small class="text-secondary fs-6">(<?= count($usuarios) ?>)</small></h3>
-            <a href="/isadora-house/admin/usuarios/adicionar" class="btn btn-rosa btn-sm">+ Novo usuário</a>
+            <a href="<?= url('/admin/usuarios/adicionar') ?>" class="btn btn-rosa btn-sm">+ Novo usuário</a>
         </div>
 
         <div class="table-responsive">
@@ -37,9 +37,9 @@
                             </td>
                             <td><?= date('d/m/Y', strtotime($usuario['criado_em'])) ?></td>
                             <td class="text-center text-nowrap">
-                                <a href="/isadora-house/admin/usuarios/editar?id=<?= $usuario['id'] ?>" class="btn btn-warning btn-sm">Editar</a>
+                                <a href="<?= url('/admin/usuarios/editar?id=') ?><?= $usuario['id'] ?>" class="btn btn-warning btn-sm">Editar</a>
                                 <?php if ($usuario['id'] != $_SESSION['usuario']['id']): ?>
-                                    <a href="/isadora-house/admin/usuarios/excluir?id=<?= $usuario['id'] ?>"
+                                    <a href="<?= url('/admin/usuarios/excluir?id=') ?><?= $usuario['id'] ?>"
                                         class="btn btn-danger btn-sm"
                                         onclick="return confirm('Tem certeza que deseja excluir este usuário?');">
                                         Excluir

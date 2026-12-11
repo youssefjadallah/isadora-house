@@ -2,7 +2,7 @@
 <?php include __DIR__ . '/../layout/header.php'; ?>
 
 <!-- Tela cheia com foto de fundo e o formulário numa caixa de vidro -->
-<section class="auth" style="--foto: url('/isadora-house/views/img/balada.jpg')">
+<section class="auth" style="--foto: url('<?= BASE_URL ?>/views/img/balada.jpg')">
     <div class="container">
         <div class="row g-5 align-items-center">
             <div class="col-lg-6 revelar">
@@ -25,7 +25,7 @@
                         <div class="alert alert-danger mt-3"><?= $erro ?></div>
                     <?php endif; ?>
 
-                    <form action="/isadora-house/login" method="POST" class="form-isadora">
+                    <form action="<?= url('/login') ?>" method="POST" class="form-isadora">
                         <label for="email">E-mail</label>
                         <input type="email" id="email" name="email" value="<?= htmlspecialchars($email) ?>" required class="form-control" placeholder="Seu e-mail" autocomplete="email">
 
@@ -35,7 +35,7 @@
                         <button type="submit" class="btn btn-rosa btn-lg w-100 mt-4">Entrar</button>
                     </form>
 
-                    <p class="troca-form">Ainda não tem conta? <a href="/isadora-house/cadastro">Criar conta</a></p>
+                    <p class="troca-form">Ainda não tem conta? <a href="<?= url('/cadastro') ?>">Criar conta</a></p>
                 </div>
             </div>
         </div>

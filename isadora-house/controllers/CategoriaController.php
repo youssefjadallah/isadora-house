@@ -32,7 +32,7 @@ class CategoriaController
                 $this->model->salvar($nome, $descricao);
 
                 $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Categoria "' . $nome . '" cadastrada com sucesso.'];
-                header('Location: /isadora-house/admin/categorias');
+                header('Location: ' . url('/admin/categorias'));
                 exit;
             }
 
@@ -48,7 +48,7 @@ class CategoriaController
         $categoria = $id ? $this->model->buscarPorId($id) : false;
 
         if (!$categoria) {
-            header('Location: /isadora-house/admin/categorias');
+            header('Location: ' . url('/admin/categorias'));
             exit;
         }
 
@@ -64,7 +64,7 @@ class CategoriaController
                 $this->model->atualizar($nome, $descricao, $id);
 
                 $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Categoria atualizada com sucesso.'];
-                header('Location: /isadora-house/admin/categorias');
+                header('Location: ' . url('/admin/categorias'));
                 exit;
             }
 
@@ -90,7 +90,7 @@ class CategoriaController
             }
         }
 
-        header('Location: /isadora-house/admin/categorias');
+        header('Location: ' . url('/admin/categorias'));
         exit;
     }
 }

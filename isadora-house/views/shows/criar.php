@@ -13,7 +13,7 @@
             <div class="alert alert-danger"><?= $erro ?></div>
         <?php endif; ?>
 
-        <form action="/isadora-house/admin/shows/adicionar" method="POST" class="card-form" enctype="multipart/form-data">
+        <form action="<?= url('/admin/shows/adicionar') ?>" method="POST" class="card-form" enctype="multipart/form-data">
             <div class="row g-3">
                 <div class="col-md-6">
                     <label for="categoria_id" class="form-label">Categoria:</label>
@@ -87,7 +87,7 @@
 
             <div class="mt-4 d-flex gap-2">
                 <button type="submit" class="btn btn-rosa">Salvar</button>
-                <a href="/isadora-house/admin/shows" class="btn btn-secondary">Voltar</a>
+                <a href="<?= url('/admin/shows') ?>" class="btn btn-secondary">Voltar</a>
             </div>
         </form>
     </div>

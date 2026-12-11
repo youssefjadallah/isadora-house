@@ -27,7 +27,7 @@ $comparativo = [
 <?php include __DIR__ . '/../layout/header.php'; ?>
 
 <!-- Topo -->
-<section class="topo-pagina" style="--foto: url('/isadora-house/views/img/festa.jpg')">
+<section class="topo-pagina" style="--foto: url('<?= BASE_URL ?>/views/img/festa.jpg')">
     <div class="container">
         <p class="eyebrow">Área VIP</p>
         <h1>Seu lugar na pista. <span class="it">Garantido.</span></h1>
@@ -83,7 +83,7 @@ $comparativo = [
                             <?php endforeach; ?>
                         </ul>
 
-                        <a class="btn <?= $nome === 'VIP' ? 'btn-rosa' : 'btn-contorno' ?> w-100" href="/isadora-house/reserva?pacote=<?= $nome ?><?= $dados['show_id'] ? '&show=' . $dados['show_id'] : '' ?>#reservar">Escolher <?= $nome ?></a>
+                        <a class="btn <?= $nome === 'VIP' ? 'btn-rosa' : 'btn-contorno' ?> w-100" href="<?= url('/reserva?pacote=') ?><?= $nome ?><?= $dados['show_id'] ? '&show=' . $dados['show_id'] : '' ?>#reservar">Escolher <?= $nome ?></a>
                     </article>
                 </div>
             <?php endforeach; ?>
@@ -196,8 +196,8 @@ $comparativo = [
                     <p>Com a conta, seu nome e e-mail já vão preenchidos e você acompanha todas as reservas na página Minha conta.</p>
                 </div>
                 <div class="d-flex flex-wrap gap-3">
-                    <a class="btn btn-rosa btn-lg" href="/isadora-house/login?para=reserva<?= $dados['show_id'] ? '&show=' . $dados['show_id'] : '' ?>">Entrar para reservar</a>
-                    <a class="btn btn-contorno btn-lg" href="/isadora-house/cadastro?para=reserva<?= $dados['show_id'] ? '&show=' . $dados['show_id'] : '' ?>">Criar conta</a>
+                    <a class="btn btn-rosa btn-lg" href="<?= url('/login?para=reserva') ?><?= $dados['show_id'] ? '&show=' . $dados['show_id'] : '' ?>">Entrar para reservar</a>
+                    <a class="btn btn-contorno btn-lg" href="<?= url('/cadastro?para=reserva') ?><?= $dados['show_id'] ? '&show=' . $dados['show_id'] : '' ?>">Criar conta</a>
                 </div>
             </div>
 
@@ -205,7 +205,7 @@ $comparativo = [
             <p class="vazio">Não há noites abertas para reserva agora. Volte em breve.</p>
         <?php else: ?>
 
-            <form action="/isadora-house/reserva" method="POST" id="form-reserva" class="form-isadora revelar">
+            <form action="<?= url('/reserva') ?>" method="POST" id="form-reserva" class="form-isadora revelar">
                 <div class="row g-5">
                     <div class="col-lg-7">
                         <p class="reservando">Reservando como <b><?= htmlspecialchars($_SESSION['usuario']['nome']) ?></b> · <?= htmlspecialchars($_SESSION['usuario']['email']) ?></p>

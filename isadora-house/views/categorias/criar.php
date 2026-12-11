@@ -13,7 +13,7 @@
             <div class="alert alert-danger"><?= $erro ?></div>
         <?php endif; ?>
 
-        <form action="/isadora-house/admin/categorias/adicionar" method="POST" class="card-form">
+        <form action="<?= url('/admin/categorias/adicionar') ?>" method="POST" class="card-form">
             <div class="mb-3">
                 <label for="nome" class="form-label">Nome da categoria:</label>
                 <input type="text" id="nome" name="nome" value="<?= htmlspecialchars($_POST['nome'] ?? '') ?>" required class="form-control" placeholder="Ex: Deep House">
@@ -26,7 +26,7 @@
 
             <div class="mt-4 d-flex gap-2">
                 <button type="submit" class="btn btn-rosa">Salvar</button>
-                <a href="/isadora-house/admin/categorias" class="btn btn-secondary">Voltar</a>
+                <a href="<?= url('/admin/categorias') ?>" class="btn btn-secondary">Voltar</a>
             </div>
         </form>
     </div>

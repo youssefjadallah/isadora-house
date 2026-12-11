@@ -200,12 +200,15 @@ document.addEventListener('click', function (evento) {
     var url = new URL(link.href, window.location.href);
     var caminho = url.pathname;
 
-    if (url.origin !== window.location.origin || caminho.indexOf('/isadora-house') !== 0) {
+    // Endereço base do site (vem do PHP, no <body data-base="...">)
+    var base = document.body.dataset.base || '';
+
+    if (url.origin !== window.location.origin || caminho.indexOf(base) !== 0) {
         return;
     }
 
     // Painel, sair e arquivos (imagens, vídeos) continuam abrindo do jeito normal
-    if (caminho.indexOf('/isadora-house/admin') === 0 || caminho === '/isadora-house/sair' || /\.\w+$/.test(caminho)) {
+    if (caminho.indexOf(base + '/admin') === 0 || caminho === base + '/sair' || /\.\w+$/.test(caminho)) {
         return;
     }
 

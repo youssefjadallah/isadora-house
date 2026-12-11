@@ -13,7 +13,7 @@
             <div class="alert alert-danger"><?= $erro ?></div>
         <?php endif; ?>
 
-        <form action="/isadora-house/admin/shows/editar?id=<?= $show['id'] ?>" method="POST" class="card-form" enctype="multipart/form-data">
+        <form action="<?= url('/admin/shows/editar?id=') ?><?= $show['id'] ?>" method="POST" class="card-form" enctype="multipart/form-data">
             <div class="row g-3">
                 <div class="col-md-6">
                     <label for="categoria_id" class="form-label">Categoria:</label>
@@ -53,7 +53,7 @@
                     <label for="imagem" class="form-label">Imagem da noite:</label>
                     <?php if (!empty($show['imagem'])): ?>
                         <div class="mb-2">
-                            <img src="/isadora-house/uploads/shows/<?= htmlspecialchars($show['imagem']) ?>" alt="Imagem atual" class="miniatura miniatura-grande">
+                            <img src="<?= BASE_URL ?>/uploads/shows/<?= htmlspecialchars($show['imagem']) ?>" alt="Imagem atual" class="miniatura miniatura-grande">
                             <small class="text-secondary d-block mt-1">Imagem atual (envie uma nova apenas se quiser trocar)</small>
                         </div>
                     <?php endif; ?>
@@ -83,7 +83,7 @@
                     <label for="dj_foto" class="form-label">Foto do DJ:</label>
                     <?php if (!empty($show['dj_foto'])): ?>
                         <div class="mb-2">
-                            <img src="/isadora-house/uploads/djs/<?= htmlspecialchars($show['dj_foto']) ?>" alt="Foto atual do DJ" class="miniatura miniatura-grande">
+                            <img src="<?= BASE_URL ?>/uploads/djs/<?= htmlspecialchars($show['dj_foto']) ?>" alt="Foto atual do DJ" class="miniatura miniatura-grande">
                             <small class="text-secondary d-block mt-1">Foto atual (envie uma nova apenas se quiser trocar)</small>
                         </div>
                     <?php endif; ?>
@@ -98,7 +98,7 @@
 
             <div class="mt-4 d-flex gap-2">
                 <button type="submit" class="btn btn-warning">Atualizar</button>
-                <a href="/isadora-house/admin/shows" class="btn btn-secondary">Voltar</a>
+                <a href="<?= url('/admin/shows') ?>" class="btn btn-secondary">Voltar</a>
             </div>
         </form>
     </div>

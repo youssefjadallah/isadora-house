@@ -13,7 +13,7 @@
             <div class="alert alert-danger"><?= $erro ?></div>
         <?php endif; ?>
 
-        <form action="/isadora-house/admin/usuarios/adicionar" method="POST" class="card-form">
+        <form action="<?= url('/admin/usuarios/adicionar') ?>" method="POST" class="card-form">
             <div class="row g-3">
                 <div class="col-md-6">
                     <label for="nome" class="form-label">Nome:</label>
@@ -41,7 +41,7 @@
 
             <div class="mt-4 d-flex gap-2">
                 <button type="submit" class="btn btn-rosa">Salvar</button>
-                <a href="/isadora-house/admin/usuarios" class="btn btn-secondary">Voltar</a>
+                <a href="<?= url('/admin/usuarios') ?>" class="btn btn-secondary">Voltar</a>
             </div>
         </form>
     </div>

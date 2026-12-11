@@ -94,7 +94,7 @@ class ShowController
                 $this->model->salvar($categoria_id, $titulo, $dj, $dadosDj, $descricao, date('Y-m-d H:i:s', strtotime($data_show)), $preco, $imagem, $foto);
 
                 $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Show "' . $titulo . '" cadastrado com sucesso.'];
-                header('Location: /isadora-house/admin/shows');
+                header('Location: ' . url('/admin/shows'));
                 exit;
             }
 
@@ -110,14 +110,14 @@ class ShowController
         $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
 
         if (!$id) {
-            header('Location: /isadora-house/admin/shows');
+            header('Location: ' . url('/admin/shows'));
             exit;
         }
 
         $showAtual = $this->model->buscarPorId($id);
 
         if (!$showAtual) {
-            header('Location: /isadora-house/admin/shows');
+            header('Location: ' . url('/admin/shows'));
             exit;
         }
 
@@ -141,7 +141,7 @@ class ShowController
                 $this->model->atualizar($categoria_id, $titulo, $dj, $dadosDj, $descricao, date('Y-m-d H:i:s', strtotime($data_show)), $preco, $imagem, $foto, $id);
 
                 $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Show "' . $titulo . '" atualizado com sucesso.'];
-                header('Location: /isadora-house/admin/shows');
+                header('Location: ' . url('/admin/shows'));
                 exit;
             }
 
@@ -170,7 +170,7 @@ class ShowController
             $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Show excluído com sucesso.'];
         }
 
-        header('Location: /isadora-house/admin/shows');
+        header('Location: ' . url('/admin/shows'));
         exit;
     }
 

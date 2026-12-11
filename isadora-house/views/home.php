@@ -3,7 +3,7 @@
 <!-- Destaque -->
 <section class="hero">
     <div class="hero-midia">
-        <img class="hero-foto" src="/isadora-house/views/img/hero.jpg" alt="Isadora com cocar de penas tocando na cabine">
+        <img class="hero-foto" src="<?= BASE_URL ?>/views/img/hero.jpg" alt="Isadora com cocar de penas tocando na cabine">
     </div>
     <span class="hero-brilho" aria-hidden="true"></span>
     <div class="container hero-texto">
@@ -11,8 +11,8 @@
         <h1>A noite tem uma nova <span class="it">frequência.</span></h1>
         <p class="hero-sub">House music, energia e personalidade.<br>Uma experiência para sentir, viver e lembrar.</p>
         <div class="d-flex flex-wrap gap-3">
-            <a class="btn btn-rosa btn-lg" href="/isadora-house/reserva">Leve essa energia ao seu evento</a>
-            <a class="btn btn-contorno btn-lg" href="/isadora-house/agenda">Ver a agenda</a>
+            <a class="btn btn-rosa btn-lg" href="<?= url('/reserva') ?>">Leve essa energia ao seu evento</a>
+            <a class="btn btn-contorno btn-lg" href="<?= url('/agenda') ?>">Ver a agenda</a>
         </div>
     </div>
     <div class="container hero-rodape">
@@ -40,7 +40,7 @@
             <div class="col-lg-5">
                 <div class="moldura revelar revelar-img">
                     <!-- Vídeo curto em loop, sem som (muted), como uma foto que se mexe -->
-                    <video class="foto-essencia" src="/isadora-house/views/video/isadora-palco.mp4" poster="/isadora-house/views/video/isadora-palco.jpg" autoplay muted loop playsinline aria-label="Isadora cantando no palco com um coração de neon ao fundo"></video>
+                    <video class="foto-essencia" src="<?= BASE_URL ?>/views/video/isadora-palco.mp4" poster="<?= BASE_URL ?>/views/video/isadora-palco.jpg" autoplay muted loop playsinline aria-label="Isadora cantando no palco com um coração de neon ao fundo"></video>
                 </div>
             </div>
             <div class="col-lg-7 ps-lg-5">
@@ -80,7 +80,7 @@
                 <h2 class="titulo revelar">Cada encontro, <span class="it">uma nova vibe.</span></h2>
                 <p class="texto revelar">Da pista ao seu evento, o som encontra o clima certo.</p>
             </div>
-            <a class="btn btn-contorno revelar" href="/isadora-house/agenda">Agenda completa →</a>
+            <a class="btn btn-contorno revelar" href="<?= url('/agenda') ?>">Agenda completa →</a>
         </div>
 
         <?php if (!empty($shows)): ?>
@@ -107,7 +107,7 @@
                 <h2 class="titulo revelar">Quem faz a pista <span class="it">acontecer.</span></h2>
                 <p class="texto revelar">A anfitriã da casa e os convidados da temporada. Aperte o play e sinta a noite antes de chegar.</p>
             </div>
-            <a class="btn btn-contorno revelar" href="/isadora-house/djs">Ver todos →</a>
+            <a class="btn btn-contorno revelar" href="<?= url('/djs') ?>">Ver todos →</a>
         </div>
         <div class="row g-4">
             <?php foreach ($lineup as $i => $dj): ?>
@@ -127,11 +127,11 @@
         <h2 class="titulo revelar">Faça da sua festa uma <span class="it">experiência única.</span></h2>
 
         <div class="atmosfera revelar-img">
-            <img src="/isadora-house/views/img/festa.jpg" alt="Pista cheia sob luz roxa com coração de neon" loading="lazy">
+            <img src="<?= BASE_URL ?>/views/img/festa.jpg" alt="Pista cheia sob luz roxa com coração de neon" loading="lazy">
             <div class="atmosfera-texto">
                 <p class="it">Menos pressa.<br>Mais presença.</p>
                 <span>A música é o ponto de encontro.</span>
-                <a class="btn btn-rosa" href="/isadora-house/reserva">Reservar na área VIP</a>
+                <a class="btn btn-rosa" href="<?= url('/reserva') ?>">Reservar na área VIP</a>
             </div>
         </div>
     </div>
@@ -174,8 +174,8 @@
         <p class="eyebrow revelar">A próxima noite já tem data</p>
         <h2 class="revelar">A próxima festa da Isadora vai ser <span class="it">inesquecível.</span></h2>
         <div class="d-flex flex-wrap justify-content-center gap-3 revelar">
-            <a class="btn btn-rosa btn-lg" href="/isadora-house/reserva">Reservar agora</a>
-            <a class="btn btn-contorno btn-lg" href="/isadora-house/login">Criar minha conta</a>
+            <a class="btn btn-rosa btn-lg" href="<?= url('/reserva') ?>">Reservar agora</a>
+            <a class="btn btn-contorno btn-lg" href="<?= url('/login') ?>">Criar minha conta</a>
         </div>
     </div>
 </section>

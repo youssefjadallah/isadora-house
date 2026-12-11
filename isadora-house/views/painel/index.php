@@ -10,32 +10,32 @@
                 <h3>Olá, <?= htmlspecialchars(explode(' ', $_SESSION['usuario']['nome'])[0]) ?>!</h3>
                 <p class="text-secondary mb-0">Resumo da Isadora House. Tudo o que é cadastrado aqui aparece no site.</p>
             </div>
-            <a href="/isadora-house/admin/shows/adicionar" class="btn btn-rosa btn-sm">+ Novo show</a>
+            <a href="<?= url('/admin/shows/adicionar') ?>" class="btn btn-rosa btn-sm">+ Novo show</a>
         </div>
 
         <!-- Números do sistema -->
         <div class="painel-numeros">
-            <a href="/isadora-house/admin/shows">
+            <a href="<?= url('/admin/shows') ?>">
                 <b><?= (int) $shows['total'] ?></b>
                 <span>Shows</span>
                 <small><?= (int) $shows['proximos'] ?> na agenda</small>
             </a>
-            <a href="/isadora-house/admin/categorias">
+            <a href="<?= url('/admin/categorias') ?>">
                 <b><?= $categorias ?></b>
                 <span>Categorias</span>
                 <small>usadas no filtro</small>
             </a>
-            <a href="/isadora-house/djs">
+            <a href="<?= url('/djs') ?>">
                 <b><?= $djs ?></b>
                 <span>DJs</span>
                 <small>cadastrados nos shows</small>
             </a>
-            <a href="/isadora-house/admin/reservas">
+            <a href="<?= url('/admin/reservas') ?>">
                 <b><?= count($reservas) ?></b>
                 <span>Reservas</span>
                 <small>R$ <?= number_format($faturamento, 0, ',', '.') ?> estimados</small>
             </a>
-            <a href="/isadora-house/admin/usuarios">
+            <a href="<?= url('/admin/usuarios') ?>">
                 <b><?= (int) $usuarios['total'] ?></b>
                 <span>Usuários</span>
                 <small><?= (int) $usuarios['admins'] ?> da equipe</small>
@@ -45,7 +45,7 @@
         <!-- Últimas reservas -->
         <div class="header-action mt-5">
             <h3>Últimas reservas</h3>
-            <a href="/isadora-house/admin/reservas" class="btn btn-contorno btn-sm">Ver todas</a>
+            <a href="<?= url('/admin/reservas') ?>" class="btn btn-contorno btn-sm">Ver todas</a>
         </div>
 
         <div class="table-responsive">

@@ -3,9 +3,9 @@
 $dias = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 $meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
 $data = strtotime($s['data_show']);
-$imagem = $s['imagem'] ? '/isadora-house/uploads/shows/' . $s['imagem'] : '/isadora-house/views/img/sem-imagem.jpg';
+$imagem = $s['imagem'] ? BASE_URL . '/uploads/shows/' . $s['imagem'] : BASE_URL . '/views/img/sem-imagem.jpg';
 ?>
-<a class="card-show" href="/isadora-house/show?id=<?= $s['id'] ?>">
+<a class="card-show" href="<?= url('/show?id=') ?><?= $s['id'] ?>">
     <div class="card-show-img">
         <img src="<?= htmlspecialchars($imagem) ?>" alt="Arte da noite <?= htmlspecialchars($s['titulo']) ?>" loading="lazy">
         <time class="selo-data" datetime="<?= date('Y-m-d\TH:i', $data) ?>">

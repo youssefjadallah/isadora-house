@@ -1,0 +1,10 @@
+# Links "bonitos" (ex.: /agenda em vez de /index.php/agenda).
+# Se o mod_rewrite estiver desligado, o site continua funcionando
+# com /index.php/agenda (o PHP detecta isso sozinho).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [E=URL_AMIGAVEL:1]
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,E=URL_AMIGAVEL:1]
+</IfModule>
