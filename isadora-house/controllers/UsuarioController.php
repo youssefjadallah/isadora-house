@@ -79,7 +79,7 @@ class UsuarioController
     public function conta()
     {
         if (empty($_SESSION['usuario'])) {
-            header('Location: /isadora-house/login');
+            header('Location: ' . url('/login'));
             exit;
         }
 
@@ -134,9 +134,9 @@ class UsuarioController
         if ($nome) {
             $this->model->atualizarNome($_SESSION['usuario']['id'], $nome);
             $_SESSION['usuario']['nome'] = $nome;
-            header('Location: /isadora-house/minha-conta?ok=perfil#dados');
+            header('Location: ' . url('/minha-conta?ok=perfil#dados'));
         } else {
-            header('Location: /isadora-house/minha-conta?erro=' . urlencode('Informe o seu nome.') . '#dados');
+            header('Location: ' . url('/minha-conta?erro=') . urlencode('Informe o seu nome.') . '#dados');
         }
         exit;
     }
@@ -159,18 +159,18 @@ class UsuarioController
             $erro = 'As senhas novas não são iguais.';
         } else {
             $this->model->atualizarSenha($usuario['id'], $nova);
-            header('Location: /isadora-house/minha-conta?ok=senha#dados');
+            header('Location: ' . url('/minha-conta?ok=senha#dados'));
             exit;
         }
 
-        header('Location: /isadora-house/minha-conta?erro=' . urlencode($erro) . '#dados');
+        header('Location: ' . url('/minha-conta?erro=') . urlencode($erro) . '#dados');
         exit;
     }
 
     private function exigirLogin()
     {
         if (empty($_SESSION['usuario']) || $_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /isadora-house/minha-conta');
+            header('Location: ' . url('/minha-conta'));
             exit;
         }
     }
@@ -185,7 +185,7 @@ class UsuarioController
         session_start();
         $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Você saiu da sua conta. Até a próxima noite!'];
 
-        header('Location: /isadora-house/');
+        header('Location: ' . url('/'));
         exit;
     }
 
@@ -207,9 +207,9 @@ class UsuarioController
             unset($_SESSION['voltar']);
             header('Location: ' . $destino);
         } elseif ($usuario['admin']) {
-            header('Location: /isadora-house/admin');
+            header('Location: ' . url('/admin'));
         } else {
-            header('Location: /isadora-house/minha-conta' . ($contaNova ? '?ok=novo' : ''));
+            header('Location: ' . url('/minha-conta') . ($contaNova ? '?ok=novo' : ''));
         }
         exit;
     }
@@ -220,7 +220,7 @@ class UsuarioController
     {
         if (($_GET['para'] ?? '') === 'reserva') {
             $show = filter_input(INPUT_GET, 'show', FILTER_VALIDATE_INT);
-            $_SESSION['voltar'] = '/isadora-house/reserva' . ($show ? '?show=' . $show : '') . '#reservar';
+            $_SESSION['voltar'] = url('/reserva') . ($show ? '?show=' . $show : '') . '#reservar';
         }
     }
 
@@ -234,7 +234,7 @@ class UsuarioController
                 unset($_SESSION['voltar']);
                 header('Location: ' . $destino);
             } else {
-                header('Location: /isadora-house/' . ($_SESSION['usuario']['admin'] ? 'admin' : 'minha-conta'));
+                header('Location: ' . url('/') . ($_SESSION['usuario']['admin'] ? 'admin' : 'minha-conta'));
             }
             exit;
         }
@@ -271,7 +271,7 @@ class UsuarioController
                 $this->model->atualizarDados($id, $nome, $email, $admin);
 
                 $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Usuário "' . $nome . '" cadastrado com sucesso.'];
-                header('Location: /isadora-house/admin/usuarios');
+                header('Location: ' . url('/admin/usuarios'));
                 exit;
             }
         }
@@ -286,7 +286,7 @@ class UsuarioController
         $usuario = $id ? $this->model->buscarPorId($id) : false;
 
         if (!$usuario) {
-            header('Location: /isadora-house/admin/usuarios');
+            header('Location: ' . url('/admin/usuarios'));
             exit;
         }
 
@@ -314,7 +314,7 @@ class UsuarioController
                 }
 
                 $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Usuário "' . $nome . '" atualizado com sucesso.'];
-                header('Location: /isadora-house/admin/usuarios');
+                header('Location: ' . url('/admin/usuarios'));
                 exit;
             }
         }
@@ -334,7 +334,7 @@ class UsuarioController
             $_SESSION['mensagem'] = ['tipo' => 'erro', 'texto' => 'Você não pode excluir a sua própria conta.'];
         }
 
-        header('Location: /isadora-house/admin/usuarios');
+        header('Location: ' . url('/admin/usuarios'));
         exit;
     }
 }

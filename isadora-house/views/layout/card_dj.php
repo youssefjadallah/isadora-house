@@ -5,7 +5,7 @@ $temFoto = $dj['foto'] && file_exists(__DIR__ . '/../../uploads/djs/' . $dj['fot
 <article class="card-dj">
     <div class="card-dj-foto">
         <?php if ($temFoto): ?>
-            <img src="/isadora-house/uploads/djs/<?= htmlspecialchars($dj['foto']) ?>" alt="Foto de <?= htmlspecialchars($dj['nome']) ?>" loading="lazy">
+            <img src="<?= BASE_URL ?>/uploads/djs/<?= htmlspecialchars($dj['foto']) ?>" alt="Foto de <?= htmlspecialchars($dj['nome']) ?>" loading="lazy">
         <?php else: ?>
             <span class="avatar"><?= htmlspecialchars(mb_substr($dj['nome'], 0, 1)) ?></span>
         <?php endif; ?>
@@ -29,7 +29,7 @@ $temFoto = $dj['foto'] && file_exists(__DIR__ . '/../../uploads/djs/' . $dj['fot
         <?php endif; ?>
 
         <?php if (!empty($dj['show_id']) && strtotime($dj['show_data']) >= time()): ?>
-            <a class="dj-noite" href="/isadora-house/show?id=<?= $dj['show_id'] ?>">Toca em <b><?= htmlspecialchars($dj['show_titulo']) ?></b> · <?= date('d/m', strtotime($dj['show_data'])) ?> →</a>
+            <a class="dj-noite" href="<?= url('/show?id=') ?><?= $dj['show_id'] ?>">Toca em <b><?= htmlspecialchars($dj['show_titulo']) ?></b> · <?= date('d/m', strtotime($dj['show_data'])) ?> →</a>
         <?php endif; ?>
 
         <?php if (!empty($dj['credito'])): ?>

@@ -1,6 +1,6 @@
 <?php
 $titulo = $show['titulo'] . ' · Isadora House Elite';
-$imagem = $show['imagem'] ? '/isadora-house/uploads/shows/' . $show['imagem'] : '/isadora-house/views/img/sem-imagem.jpg';
+$imagem = $show['imagem'] ? BASE_URL . '/uploads/shows/' . $show['imagem'] : BASE_URL . '/views/img/sem-imagem.jpg';
 $jaPassou = strtotime($show['data_show']) < time();
 ?>
 <?php include __DIR__ . '/../layout/header.php'; ?>
@@ -26,7 +26,7 @@ $jaPassou = strtotime($show['data_show']) < time();
 
 <section class="secao">
     <div class="container">
-        <a class="voltar" href="/isadora-house/<?= $jaPassou ? 'galeria' : 'agenda' ?>">← Voltar para <?= $jaPassou ? 'a galeria' : 'a agenda' ?></a>
+        <a class="voltar" href="<?= url('/') ?><?= $jaPassou ? 'galeria' : 'agenda' ?>">← Voltar para <?= $jaPassou ? 'a galeria' : 'a agenda' ?></a>
 
         <div class="row g-5 align-items-center mt-1">
             <div class="col-lg-5">
@@ -36,7 +36,7 @@ $jaPassou = strtotime($show['data_show']) < time();
             </div>
             <div class="col-lg-7 ps-lg-5">
                 <p class="eyebrow revelar">
-                    <a class="link-categoria" href="/isadora-house/agenda?categoria=<?= $show['categoria_id'] ?>"><?= htmlspecialchars($show['categoria_nome']) ?></a>
+                    <a class="link-categoria" href="<?= url('/agenda?categoria=') ?><?= $show['categoria_id'] ?>"><?= htmlspecialchars($show['categoria_nome']) ?></a>
                     · <?= date('d/m/Y \à\s H\h', strtotime($show['data_show'])) ?>
                 </p>
                 <h1 class="titulo revelar"><?= htmlspecialchars($show['titulo']) ?></h1>
@@ -59,9 +59,9 @@ $jaPassou = strtotime($show['data_show']) < time();
                 <div class="revelar mt-4">
                     <?php if ($jaPassou): ?>
                         <p class="texto">Essa noite já aconteceu. Veja as próximas na agenda.</p>
-                        <a class="btn btn-contorno btn-lg" href="/isadora-house/agenda">Ver a agenda</a>
+                        <a class="btn btn-contorno btn-lg" href="<?= url('/agenda') ?>">Ver a agenda</a>
                     <?php else: ?>
-                        <a class="btn btn-rosa btn-lg" href="/isadora-house/reserva?show=<?= $show['id'] ?>">Reservar para esta noite</a>
+                        <a class="btn btn-rosa btn-lg" href="<?= url('/reserva?show=') ?><?= $show['id'] ?>">Reservar para esta noite</a>
                     <?php endif; ?>
                 </div>
             </div>
@@ -90,7 +90,7 @@ $jaPassou = strtotime($show['data_show']) < time();
     <div class="container">
         <div class="cabeca-secao">
             <h2 class="titulo revelar">Outras <span class="it">noites.</span></h2>
-            <a class="btn btn-contorno revelar" href="/isadora-house/agenda">Agenda completa →</a>
+            <a class="btn btn-contorno revelar" href="<?= url('/agenda') ?>">Agenda completa →</a>
         </div>
         <div class="row g-4">
             <?php foreach (array_values($outros) as $i => $s): ?>

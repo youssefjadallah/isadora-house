@@ -7,7 +7,7 @@
     <div class="content-panel">
         <div class="header-action">
             <h3>Shows cadastrados</h3>
-            <a href="/isadora-house/admin/shows/adicionar" class="btn btn-rosa btn-sm">+ Novo show</a>
+            <a href="<?= url('/admin/shows/adicionar') ?>" class="btn btn-rosa btn-sm">+ Novo show</a>
         </div>
 
         <div class="table-responsive">
@@ -29,7 +29,7 @@
                             <tr>
                                 <td>
                                     <?php if (!empty($show['imagem'])): ?>
-                                        <img src="/isadora-house/uploads/shows/<?= htmlspecialchars($show['imagem']) ?>"
+                                        <img src="<?= BASE_URL ?>/uploads/shows/<?= htmlspecialchars($show['imagem']) ?>"
                                             alt="Arte de <?= htmlspecialchars($show['titulo']) ?>"
                                             class="miniatura">
                                     <?php else: ?>
@@ -47,9 +47,9 @@
                                 </td>
                                 <td>R$ <?= number_format($show['preco'], 2, ',', '.') ?></td>
                                 <td class="text-center text-nowrap">
-                                    <a href="/isadora-house/admin/shows/editar?id=<?= $show['id'] ?>" class="btn btn-warning btn-sm">Editar</a>
+                                    <a href="<?= url('/admin/shows/editar?id=') ?><?= $show['id'] ?>" class="btn btn-warning btn-sm">Editar</a>
 
-                                    <a href="/isadora-house/admin/shows/excluir?id=<?= $show['id'] ?>"
+                                    <a href="<?= url('/admin/shows/excluir?id=') ?><?= $show['id'] ?>"
                                         class="btn btn-danger btn-sm"
                                         onclick="return confirm('Tem certeza que deseja excluir este show? As reservas dele também serão apagadas.');">
                                         Excluir

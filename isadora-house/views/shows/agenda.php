@@ -5,7 +5,7 @@ $meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 
 ?>
 <?php include __DIR__ . '/../layout/header.php'; ?>
 
-<section class="topo-pagina" style="--foto: url('/isadora-house/views/img/balada.jpg')">
+<section class="topo-pagina" style="--foto: url('<?= BASE_URL ?>/views/img/balada.jpg')">
     <div class="container">
         <p class="eyebrow">Agenda · <?= count($shows) ?> <?= count($shows) === 1 ? 'noite' : 'noites' ?></p>
         <h1>Escolha a sua <span class="it">noite.</span></h1>
@@ -27,9 +27,9 @@ $meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 
 
         <!-- Filtro por categoria (vem da tabela categorias) -->
         <nav class="filtros" aria-label="Filtrar por categoria">
-            <a href="/isadora-house/agenda" class="filtro <?= !$categoriaAtual ? 'ativo' : '' ?>">Todas</a>
+            <a href="<?= url('/agenda') ?>" class="filtro <?= !$categoriaAtual ? 'ativo' : '' ?>">Todas</a>
             <?php foreach ($categorias as $c): ?>
-                <a href="/isadora-house/agenda?categoria=<?= $c['id'] ?>" class="filtro <?= $categoriaAtual && $categoriaAtual['id'] == $c['id'] ? 'ativo' : '' ?>">
+                <a href="<?= url('/agenda?categoria=') ?><?= $c['id'] ?>" class="filtro <?= $categoriaAtual && $categoriaAtual['id'] == $c['id'] ? 'ativo' : '' ?>">
                     <?= htmlspecialchars($c['nome']) ?> <span><?= (int) $c['proximos'] ?></span>
                 </a>
             <?php endforeach; ?>
@@ -44,11 +44,11 @@ $meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 
                 <?php foreach ($shows as $s): ?>
                     <?php
                     $data = strtotime($s['data_show']);
-                    $imagem = $s['imagem'] ? '/isadora-house/uploads/shows/' . $s['imagem'] : '/isadora-house/views/img/sem-imagem.jpg';
+                    $imagem = $s['imagem'] ? BASE_URL . '/uploads/shows/' . $s['imagem'] : BASE_URL . '/views/img/sem-imagem.jpg';
                     $dj = $s['djs'][0] ?? null;
                     ?>
                     <article class="evento revelar">
-                        <a class="evento-img" href="/isadora-house/show?id=<?= $s['id'] ?>">
+                        <a class="evento-img" href="<?= url('/show?id=') ?><?= $s['id'] ?>">
                             <img src="<?= htmlspecialchars($imagem) ?>" alt="Arte da noite <?= htmlspecialchars($s['titulo']) ?>" loading="lazy">
                         </a>
 
@@ -59,8 +59,8 @@ $meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 
                         </div>
 
                         <div class="evento-info">
-                            <a class="evento-tag" href="/isadora-house/agenda?categoria=<?= $s['categoria_id'] ?>"><?= htmlspecialchars($s['categoria_nome']) ?></a>
-                            <h2><a href="/isadora-house/show?id=<?= $s['id'] ?>"><?= htmlspecialchars($s['titulo']) ?></a></h2>
+                            <a class="evento-tag" href="<?= url('/agenda?categoria=') ?><?= $s['categoria_id'] ?>"><?= htmlspecialchars($s['categoria_nome']) ?></a>
+                            <h2><a href="<?= url('/show?id=') ?><?= $s['id'] ?>"><?= htmlspecialchars($s['titulo']) ?></a></h2>
                             <p class="evento-dj">com <span class="it"><?= htmlspecialchars($s['dj']) ?></span></p>
                             <?php if ($s['descricao']): ?>
                                 <p class="evento-descricao"><?= htmlspecialchars($s['descricao']) ?></p>
@@ -77,7 +77,7 @@ $meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 
                                 <small><?= $s['preco'] > 0 ? 'Entrada a partir de' : 'Entrada' ?></small>
                                 <b><?= $s['preco'] > 0 ? 'R$ ' . number_format($s['preco'], 0, ',', '.') : 'Lista VIP' ?></b>
                             </div>
-                            <a class="btn btn-rosa" href="/isadora-house/reserva?show=<?= $s['id'] ?>">Reservar</a>
+                            <a class="btn btn-rosa" href="<?= url('/reserva?show=') ?><?= $s['id'] ?>">Reservar</a>
                             <?php if ($dj && $dj['video']): ?>
                                 <button type="button" class="btn btn-contorno btn-ouvir" data-video="<?= htmlspecialchars($dj['video']) ?>" data-musica="<?= htmlspecialchars($dj['musica'] ?: 'Música em destaque') ?>" data-artista="<?= htmlspecialchars($dj['nome']) ?>">
                                     <span class="play" aria-hidden="true">▶</span> Ouvir o DJ
@@ -88,7 +88,7 @@ $meses = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <p class="vazio">Nenhuma noite <?= $categoriaAtual ? 'de ' . htmlspecialchars($categoriaAtual['nome']) . ' ' : '' ?>marcada por enquanto. <a href="/isadora-house/agenda">Ver todas as noites</a>.</p>
+            <p class="vazio">Nenhuma noite <?= $categoriaAtual ? 'de ' . htmlspecialchars($categoriaAtual['nome']) . ' ' : '' ?>marcada por enquanto. <a href="<?= url('/agenda') ?>">Ver todas as noites</a>.</p>
         <?php endif; ?>
     </div>
 </section>

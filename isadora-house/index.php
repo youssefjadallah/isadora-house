@@ -10,15 +10,31 @@ spl_autoload_register(function ($class_name) {
     }
 });
 
-$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+// ---------------------------------------------------------------
+// Endereço base do site, descoberto sozinho.
+// Assim o site funciona em QUALQUER nome de pasta do htdocs
+// (isadora_house, isadora_house-main, trabalho, etc.) e em qualquer computador.
+// ---------------------------------------------------------------
+define('BASE_URL', rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/'));
 
-$basePath = '/isadora-house';
-if (strpos($uri, $basePath) === 0) {
-    $uri = substr($uri, strlen($basePath));
+// O .htaccess avisa se o mod_rewrite está ligado (URL_AMIGAVEL=1).
+// Se o Apache do outro computador ignorar o .htaccess, os links passam
+// a usar index.php/agenda, que funciona sem configurar nada.
+define('URL_AMIGAVEL', !empty($_SERVER['URL_AMIGAVEL']) || !empty($_SERVER['REDIRECT_URL_AMIGAVEL']));
+
+function url($caminho = '/') {
+    return BASE_URL . (URL_AMIGAVEL ? '' : '/index.php') . $caminho;
 }
-if (empty($uri)) {
-    $uri = '/';
+
+// Descobre qual página foi pedida (ex.: /agenda)
+$uri = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
+$script = $_SERVER['SCRIPT_NAME'];
+if (strncasecmp($uri, $script, strlen($script)) === 0) {
+    $uri = substr($uri, strlen($script));          // /pasta/index.php/agenda
+} elseif (BASE_URL !== '' && strncasecmp($uri, BASE_URL, strlen(BASE_URL)) === 0) {
+    $uri = substr($uri, strlen(BASE_URL));          // /pasta/agenda
 }
+$uri = '/' . trim($uri, '/');
 
 // Sessão expira depois de 30 minutos sem uso: a pessoa precisa entrar de novo.
 $tempoMaximo = 30 * 60;
@@ -26,7 +42,7 @@ if (!empty($_SESSION['usuario']) && isset($_SESSION['ultimo_acesso']) && time() 
     $_SESSION = [];
     session_regenerate_id(true);
     $_SESSION['mensagem'] = ['tipo' => 'erro', 'texto' => 'Sua sessão expirou depois de 30 minutos sem uso. Entre novamente.'];
-    header('Location: /isadora-house/login');
+    header('Location: ' . url('/login'));
     exit;
 }
 $_SESSION['ultimo_acesso'] = time();
@@ -35,10 +51,10 @@ $_SESSION['ultimo_acesso'] = time();
 if (strpos($uri, '/admin') === 0 && empty($_SESSION['usuario']['admin'])) {
     if (empty($_SESSION['usuario'])) {
         $_SESSION['mensagem'] = ['tipo' => 'erro', 'texto' => 'Entre com uma conta de administrador para acessar o painel.'];
-        header('Location: /isadora-house/login');
+        header('Location: ' . url('/login'));
     } else {
         $_SESSION['mensagem'] = ['tipo' => 'erro', 'texto' => 'Acesso negado: o painel é só para a equipe da casa.'];
-        header('Location: /isadora-house/minha-conta');
+        header('Location: ' . url('/minha-conta'));
     }
     exit;
 }

@@ -13,7 +13,7 @@ if ($proximoNivel) {
 <?php include __DIR__ . '/../layout/header.php'; ?>
 
 <!-- Topo com a pessoa e os números da conta -->
-<section class="topo-pagina topo-conta" style="--foto: url('/isadora-house/views/img/festa.jpg')">
+<section class="topo-pagina topo-conta" style="--foto: url('<?= BASE_URL ?>/views/img/festa.jpg')">
     <div class="container">
         <div class="perfil">
             <span class="avatar avatar-grande"><?= htmlspecialchars(mb_substr($usuario['nome'], 0, 1)) ?></span>
@@ -48,11 +48,11 @@ if ($proximoNivel) {
                     <a href="#reservas">Minhas reservas</a>
                     <a href="#nivel">Meu nível</a>
                     <a href="#dados">Meus dados</a>
-                    <a href="/isadora-house/reserva">+ Nova reserva</a>
+                    <a href="<?= url('/reserva') ?>">+ Nova reserva</a>
                     <?php if ($usuario['admin']): ?>
-                        <a href="/isadora-house/admin">Abrir o painel</a>
+                        <a href="<?= url('/admin') ?>">Abrir o painel</a>
                     <?php endif; ?>
-                    <a href="/isadora-house/sair" class="sair">Sair da conta</a>
+                    <a href="<?= url('/sair') ?>" class="sair">Sair da conta</a>
                 </nav>
             </div>
 
@@ -66,7 +66,7 @@ if ($proximoNivel) {
                         <?php
                         $data = strtotime($proxima['data_show']);
                         $faltam = max(0, (int) ceil(($data - time()) / 86400));
-                        $imagem = $proxima['imagem'] ? '/isadora-house/uploads/shows/' . $proxima['imagem'] : '/isadora-house/views/img/sem-imagem.jpg';
+                        $imagem = $proxima['imagem'] ? BASE_URL . '/uploads/shows/' . $proxima['imagem'] : BASE_URL . '/views/img/sem-imagem.jpg';
                         ?>
                         <article class="ingresso">
                             <img class="ingresso-img" src="<?= htmlspecialchars($imagem) ?>" alt="Arte da noite <?= htmlspecialchars($proxima['titulo']) ?>">
@@ -83,7 +83,7 @@ if ($proximoNivel) {
                                     <p class="extras-reserva">+ <?= htmlspecialchars($proxima['extras']) ?></p>
                                 <?php endif; ?>
                                 <div class="d-flex flex-wrap gap-2 mt-3">
-                                    <a class="btn btn-rosa btn-sm" href="/isadora-house/show?id=<?= $proxima['show_id'] ?>">Ver a noite</a>
+                                    <a class="btn btn-rosa btn-sm" href="<?= url('/show?id=') ?><?= $proxima['show_id'] ?>">Ver a noite</a>
                                     <?php foreach ($djsProxima as $dj): ?>
                                         <?php if ($dj['video']): ?>
                                             <button type="button" class="btn btn-contorno btn-sm btn-ouvir" data-video="<?= htmlspecialchars($dj['video']) ?>" data-musica="<?= htmlspecialchars($dj['musica'] ?: 'Música em destaque') ?>" data-artista="<?= htmlspecialchars($dj['nome']) ?>">
@@ -104,7 +104,7 @@ if ($proximoNivel) {
                     <?php else: ?>
                         <div class="vazio">
                             <p class="mb-3">Você ainda não tem nenhuma noite marcada.</p>
-                            <a class="btn btn-rosa" href="/isadora-house/agenda">Escolher minha noite</a>
+                            <a class="btn btn-rosa" href="<?= url('/agenda') ?>">Escolher minha noite</a>
                         </div>
                     <?php endif; ?>
                 </div>
@@ -168,7 +168,7 @@ if ($proximoNivel) {
 
                     <div class="row g-4">
                         <div class="col-md-6">
-                            <form action="/isadora-house/minha-conta/perfil" method="POST" class="form-isadora caixa-form">
+                            <form action="<?= url('/minha-conta/perfil') ?>" method="POST" class="form-isadora caixa-form">
                                 <h3>Perfil</h3>
                                 <label for="nome">Nome</label>
                                 <input type="text" id="nome" name="nome" value="<?= htmlspecialchars($usuario['nome']) ?>" required class="form-control">
@@ -180,7 +180,7 @@ if ($proximoNivel) {
                             </form>
                         </div>
                         <div class="col-md-6">
-                            <form action="/isadora-house/minha-conta/senha" method="POST" class="form-isadora caixa-form">
+                            <form action="<?= url('/minha-conta/senha') ?>" method="POST" class="form-isadora caixa-form">
                                 <h3>Trocar senha</h3>
                                 <label for="atual">Senha atual</label>
                                 <input type="password" id="atual" name="atual" required class="form-control" autocomplete="current-password">
@@ -207,7 +207,7 @@ if ($proximoNivel) {
     <div class="container">
         <div class="cabeca-secao">
             <h2 class="titulo revelar">Próximas <span class="it">noites da casa.</span></h2>
-            <a class="btn btn-contorno revelar" href="/isadora-house/agenda">Agenda completa →</a>
+            <a class="btn btn-contorno revelar" href="<?= url('/agenda') ?>">Agenda completa →</a>
         </div>
         <div class="row g-4">
             <?php foreach ($proximos as $i => $s): ?>

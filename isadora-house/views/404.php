@@ -5,7 +5,7 @@
         <h1 class="it" style="font-size: 96px;">404</h1>
         <h2>Página não encontrada</h2>
         <p>A página que você procurou não existe ou mudou de lugar.</p>
-        <a href="/isadora-house/" class="btn btn-rosa">Voltar ao Início</a>
+        <a href="<?= url('/') ?>" class="btn btn-rosa">Voltar ao Início</a>
     </div>
 </section>
 

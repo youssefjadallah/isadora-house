@@ -35,7 +35,7 @@ class ReservaController
 
             // Só quem tem conta pode enviar o pedido
             if (!$logado) {
-                header('Location: /isadora-house/login?para=reserva');
+                header('Location: ' . url('/login?para=reserva'));
                 exit;
             }
 
@@ -64,7 +64,7 @@ class ReservaController
                 // Nome e e-mail vêm da conta de quem está logado
                 $this->model->salvar($show['id'], $_SESSION['usuario']['nome'], $_SESSION['usuario']['email'], $dados['telefone'], $dados['pessoas'], $dados['tipo'], $nomesExtras, $total);
 
-                header('Location: /isadora-house/minha-conta?ok=reserva#reservas');
+                header('Location: ' . url('/minha-conta?ok=reserva#reservas'));
                 exit;
             }
 
@@ -89,7 +89,7 @@ class ReservaController
             }
         }
 
-        header('Location: /isadora-house/minha-conta');
+        header('Location: ' . url('/minha-conta'));
         exit;
     }
 
@@ -110,7 +110,7 @@ class ReservaController
             $_SESSION['mensagem'] = ['tipo' => 'sucesso', 'texto' => 'Reserva excluída com sucesso.'];
         }
 
-        header('Location: /isadora-house/admin/reservas');
+        header('Location: ' . url('/admin/reservas'));
         exit;
     }
 }

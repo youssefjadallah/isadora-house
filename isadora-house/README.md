@@ -13,10 +13,12 @@ Site da boate de luxo **Isadora House**, da série *Elite*: agenda de festas com
 
 ## Como instalar (XAMPP)
 
-1. Copie a pasta para `C:\xampp\htdocs\isadora-house` (o endereço do site precisa ser `/isadora-house`).
+1. Copie a pasta para `C:\xampp\htdocs\` (ex.: `C:\xampp\htdocs\isadora-house`). O nome da pasta pode ser qualquer um: o site descobre o endereço sozinho.
 2. No painel do XAMPP, ligue o **Apache** e o **MySQL**.
 3. Abra http://localhost/phpmyadmin → **Importar** → escolha `schema.sql` → **Executar**. Isso cria o banco `isadora_db` com as tabelas e os dados de exemplo (pode importar de novo para zerar tudo).
-4. Abra http://localhost/isadora-house/
+4. Abra http://localhost/isadora-house/ (troque `isadora-house` pelo nome da sua pasta).
+
+> Se os links aparecerem como `index.php/agenda`, está tudo certo: o Apache desse computador está ignorando o `.htaccess` (mod_rewrite desligado), e o site usa esse formato, que funciona sem configurar nada. Para ter os links curtos, ative o `mod_rewrite` e `AllowOverride All` no `httpd.conf` do XAMPP.
 
 ## Credenciais de teste
 

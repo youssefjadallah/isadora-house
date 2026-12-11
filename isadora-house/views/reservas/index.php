@@ -45,7 +45,7 @@
                                 <td><?= $reserva['pessoas'] ?></td>
                                 <td class="text-nowrap">R$ <?= number_format($reserva['total'], 2, ',', '.') ?></td>
                                 <td class="text-center">
-                                    <a href="/isadora-house/admin/reservas/excluir?id=<?= $reserva['id'] ?>"
+                                    <a href="<?= url('/admin/reservas/excluir?id=') ?><?= $reserva['id'] ?>"
                                         class="btn btn-danger btn-sm"
                                         onclick="return confirm('Tem certeza que deseja excluir esta reserva?');">
                                         Excluir
